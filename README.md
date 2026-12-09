@@ -74,11 +74,11 @@ Hala's step-by-step guide is in [docs/PARTNER_GUIDE.md](docs/PARTNER_GUIDE.md).
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/menu.png" alt="Menu with budget meal ideas and cart suggestions"></td>
-    <td width="50%"><img src="docs/screenshots/dark.png" alt="Menu in dark mode"></td>
+    <td width="50%"><img src="docs/screenshots/kitchen.png" alt="Kitchen display"></td>
   </tr>
   <tr>
     <td align="center"><b>Menu</b>: budget meal ideas and cart suggestions</td>
-    <td align="center"><b>Dark mode</b></td>
+    <td align="center"><b>Kitchen display</b>: live order board</td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/track.png" alt="Live order tracking"></td>
@@ -114,7 +114,6 @@ Hala's step-by-step guide is in [docs/PARTNER_GUIDE.md](docs/PARTNER_GUIDE.md).
 | ⏱️ | **Prep-time estimate** | Shown on every dish and for the whole cart. |
 | 🧾 | **Digital receipt** | Receipt number, share, send by WhatsApp or email, or download. |
 | ⭐ | **Ratings & feedback** | Rate each served order from 1 to 5 stars with an optional comment. |
-| 🌙 | **Dark / light mode** | Toggle in the header. Remembered, and follows the phone's setting on first visit. |
 
 ### 👩‍🍳 For staff
 
@@ -172,6 +171,8 @@ sequenceDiagram
 | Part | Technology |
 |---|---|
 | Front end | HTML, CSS and JavaScript (no framework, no build step) |
+| Design | White theme, Roboto font, Material Symbols icons |
+| Photos | Openly licensed images via Openverse ([credits](images/CREDITS.md)) |
 | Database | Supabase (PostgreSQL) with Row Level Security |
 | Login | Supabase Authentication |
 | Live updates | Supabase Realtime |
@@ -280,9 +281,8 @@ dinesmart-360/
 ├── waiter.html           waiter dashboard       (Hala)
 ├── admin.html            admin dashboard        (Hala)
 ├── css/
-│   └── style.css         light + dark theme for every page
+│   └── style.css         white theme for every page
 ├── js/
-│   ├── theme.js          dark / light mode toggle
 │   ├── config.js         Supabase URL + anon key (empty = demo mode)
 │   ├── db.js             ALL database calls (Supabase or demo)
 │   ├── utils.js          helpers, money format, table session
@@ -296,6 +296,9 @@ dinesmart-360/
 │   ├── bill.js           bill + split logic
 │   ├── qr.js             QR code generation
 │   └── staff.js          staff login guard
+├── images/
+│   ├── menu/             dish photos (openly licensed)
+│   └── CREDITS.md        photo authors and licences
 ├── supabase/
 │   └── schema.sql        tables, security rules, place_order(), seed data
 └── docs/
