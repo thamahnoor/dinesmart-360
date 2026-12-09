@@ -65,6 +65,17 @@
       </div>
     </section>
 
+    <section class="card no-print" style="margin-top:1.25rem">
+      <h2>Digital receipt</h2>
+      <p class="muted small">Keep a copy on your phone instead of a paper slip. Receipt no. <strong id="receiptNo">-</strong></p>
+      <div class="row wrap">
+        <button class="btn" id="shareReceipt" hidden>📤 Share</button>
+        <a class="btn" id="whatsappReceipt" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn" id="emailReceipt">✉️ Email</a>
+        <button class="btn" id="downloadReceipt">⬇️ Download</button>
+      </div>
+    </section>
+
     <div class="row wrap no-print" style="margin-top:1.25rem">
       <button class="btn btn-accent" id="requestBill">Ask waiter for the bill</button>
       <button class="btn" onclick="window.print()">Print / save receipt</button>
@@ -77,6 +88,7 @@
   <script src="js/seed.js"></script>
   <script src="js/db.js"></script>
   <script src="js/utils.js"></script>
+  <script src="js/receipt.js"></script>
   <script src="js/bill.js"></script>
 </body>
 </html>

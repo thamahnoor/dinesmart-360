@@ -44,6 +44,19 @@
   qs("#tax").textContent = money(tax);
   qs("#total").textContent = money(total);
 
+  // ---------- digital receipt ----------
+  const receipt = Receipt.build({ table, orders, grouped, subtotal, tax, total, taxRate: TAX });
+  qs("#receiptNo").textContent = receipt.number;
+  qs("#whatsappReceipt").href = "https://wa.me/?text=" + encodeURIComponent(receipt.text);
+  qs("#emailReceipt").href = "mailto:?subject=" + encodeURIComponent("Your DineSmart 360 receipt " + receipt.number) +
+    "&body=" + encodeURIComponent(receipt.text);
+  qs("#downloadReceipt").addEventListener("click", () => Receipt.download(receipt));
+  if (navigator.share) {
+    qs("#shareReceipt").hidden = false;
+    qs("#shareReceipt").addEventListener("click", () =>
+      navigator.share({ title: "DineSmart 360 receipt", text: receipt.text }).catch(() => {}));
+  }
+
   // ---------- split ----------
   let people = 2;
   let mode = "equal";
