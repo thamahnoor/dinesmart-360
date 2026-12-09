@@ -1,96 +1,177 @@
-# DineSmart 360
+<div align="center">
 
-### Restaurant QR Ordering and Kitchen Display System
+# 🍽️ DineSmart 360
 
-Scan the QR code on your table, order from your phone, and watch your food go from the kitchen to your table. No waiting for a menu and no shouting for the waiter.
+### Restaurant QR Ordering & Kitchen Display System
 
-> ICT Lab Project · BS Computational Mathematics with AI · Bahria University Islamabad · Fall 2026
+**Scan. Order. Eat.** Guests order from their own phone, the kitchen sees it instantly,<br>
+and everyone can watch the food go from the kitchen to the table.
 
-**Live site:** _coming soon (Vercel link goes here)_  
-**Project guide (PDF):** [docs/DineSmart360_Guide.pdf](docs/DineSmart360_Guide.pdf)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+
+**🌐 Live site:** _coming soon_ &nbsp;·&nbsp; **📘 Project guide:** [DineSmart360_Guide.pdf](docs/DineSmart360_Guide.pdf)
+
+<sub>ICT Lab Project · BS Computational Mathematics with AI · Bahria University Islamabad · Fall 2026</sub>
+
+<br>
+
+<img src="docs/screenshots/home.png" alt="DineSmart 360 home page" width="900">
+
+</div>
 
 ---
 
-## Team
+## 📑 Contents
 
-| Member | Enrollment | Owns |
-|---|---|---|
-| **Mahnoor Fatima** | 01-172262-016 | Customer interface, digital menu, QR ordering, shopping cart, order tracking, split bill |
-| **Hala Zainab** | 01-172262-011 | Kitchen display, waiter dashboard, admin dashboard, menu management, daily sales reports |
+- [Team](#-team)
+- [Screenshots](#-screenshots)
+- [Features](#-features)
+- [How it works](#%EF%B8%8F-how-it-works)
+- [Pages](#-pages)
+- [Tech stack](#%EF%B8%8F-tech-stack)
+- [Run it locally](#-run-it-locally)
+- [Connect the database](#%EF%B8%8F-connect-the-database-supabase)
+- [Deploy](#-deploy-vercel)
+- [Demo accounts](#-demo-accounts)
+- [Project structure](#-project-structure)
+- [Working together](#-working-together)
 
-Shared by both: database, authentication, testing, documentation, deployment.
+---
+
+## 👩‍💻 Team
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <h3>Mahnoor Fatima</h3>
+      <code>01-172262-016</code>
+      <p>🛒 Customer side</p>
+      <sub>Digital menu · QR ordering · Shopping cart · Order tracking · Split bill · Smart extras</sub>
+    </td>
+    <td align="center" width="50%">
+      <h3>Hala Zainab</h3>
+      <code>01-172262-011</code>
+      <p>👩‍🍳 Staff side</p>
+      <sub>Kitchen display · Waiter dashboard · Admin dashboard · Menu management · Sales reports</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub>🤝 Together: database, authentication, testing, documentation and deployment</sub></td>
+  </tr>
+</table>
+
 Hala's step-by-step guide is in [docs/PARTNER_GUIDE.md](docs/PARTNER_GUIDE.md).
 
 ---
 
-## Features
+## 📸 Screenshots
 
-### Customer (done)
-- **QR-based ordering:** every table has its own QR code that opens the menu for that table.
-- **Digital menu:** categories, search, prices, descriptions and preparation time.
-- **Shopping cart:** change quantities, add a note for the kitchen, 5% service tax, estimated preparation time.
-- **Live order tracking:** received → preparing → ready → served, updating without refreshing.
-- **Waiter call:** call a waiter, ask for water or cutlery with one tap.
-- **Split bill:** split equally, or tap who shared each dish and split by items. Printable receipt.
-
-### Extras from the proposal (done)
-- **Smart recommendations:** the cart suggests dishes, learned from what is often ordered together, plus simple meal rules (bread with curry, a drink, a dessert).
-- **Budget meals:** enter a budget and the number of people, and get complete meal ideas that fit, with one tap to add them to the cart.
-- **Estimated preparation time:** shown on every dish and for the whole cart.
-- **Digital receipt:** receipt number, share, send by WhatsApp or email, or download.
-- **Ratings and feedback:** customers rate each served order (1–5 stars) with an optional comment, stored in the `feedback` table.
-- **Dark and light mode:** toggle in the header on every page.
-
-### Staff
-- **Staff login** with roles: kitchen, waiter, admin (done)
-- **Kitchen display:** new, preparing and ready columns (starter version, Hala to finish)
-- **Waiter dashboard:** table calls and ready-to-serve orders (starter version, Hala to finish)
-- **Admin dashboard:** menu, tables, staff, daily sales report with Chart.js (to do, Hala)
-
-### Design
-- Clean **light theme** (cream background, white cards, green and orange accents) plus a **dark mode** toggle in the header; the choice is remembered and follows the device setting on first visit
-- Works on phones (customers) and big screens (kitchen)
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/menu.png" alt="Menu with budget meal ideas and cart suggestions"></td>
+    <td width="50%"><img src="docs/screenshots/dark.png" alt="Menu in dark mode"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Menu</b>: budget meal ideas and cart suggestions</td>
+    <td align="center"><b>Dark mode</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/track.png" alt="Live order tracking"></td>
+    <td><img src="docs/screenshots/bill.png" alt="Bill split and digital receipt"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Live order tracking</b> and ratings</td>
+    <td align="center"><b>Split bill</b> and digital receipt</td>
+  </tr>
+</table>
 
 ---
 
-## How it works
+## ✨ Features
 
-```
- Customer phone                 Database (Supabase)               Staff screens
- ─────────────                 ───────────────────               ─────────────
- scan QR  ──► menu.html
- add to cart
- place order ─────────────►  place_order() checks prices
-                              saves order + items  ──realtime──►  kitchen.html (new order)
-                                                                  kitchen: Start preparing / Mark ready
- track.html  ◄──realtime───  order status changes  ◄───────────  waiter.html: Mark served
- call waiter ─────────────►  waiter_requests       ──realtime──►  waiter.html (table call)
- bill.html: split + request bill ─► bills
+### 🛒 For customers
+
+| | Feature | What it does |
+|:-:|---|---|
+| 📷 | **QR ordering** | Every table has its own QR code that opens the menu for that table. |
+| 📋 | **Digital menu** | Categories, search, prices, descriptions and preparation time. Sold-out dishes grey out live. |
+| 🛍️ | **Shopping cart** | Change quantities, add a note for the kitchen, 5% service tax, estimated preparation time. |
+| 📡 | **Live tracking** | Received → Preparing → Ready → Served, updating without a refresh. |
+| 🛎️ | **Waiter call** | Call a waiter, or ask for water or cutlery, with one tap. |
+| ➗ | **Split bill** | Split equally, or tap who shared each dish and split by items. |
+
+### 🌟 Smart extras
+
+| | Feature | What it does |
+|:-:|---|---|
+| ✨ | **Recommendations** | The cart suggests dishes that are often ordered together, plus simple meal rules (naan with curry, a drink, a dessert). |
+| 💰 | **Budget meals** | Enter a budget and the number of people and get complete meals that fit, ready to add in one tap. |
+| ⏱️ | **Prep-time estimate** | Shown on every dish and for the whole cart. |
+| 🧾 | **Digital receipt** | Receipt number, share, send by WhatsApp or email, or download. |
+| ⭐ | **Ratings & feedback** | Rate each served order from 1 to 5 stars with an optional comment. |
+| 🌙 | **Dark / light mode** | Toggle in the header. Remembered, and follows the phone's setting on first visit. |
+
+### 👩‍🍳 For staff
+
+| | Feature | Status |
+|:-:|---|:-:|
+| 🔐 | **Staff login** with roles: kitchen, waiter, admin | ✅ |
+| 🍳 | **Kitchen display**: new, preparing and ready columns | 🟡 starter |
+| 🧑‍🍳 | **Waiter dashboard**: table calls and ready-to-serve orders | 🟡 starter |
+| 📊 | **Admin dashboard**: menu, tables, staff, daily sales chart | ⬜ to do |
+
+---
+
+## ⚙️ How it works
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as 📱 Customer
+    participant DB as 🗄️ Supabase
+    participant K as 🍳 Kitchen
+    participant W as 🧑‍🍳 Waiter
+
+    C->>DB: Scan QR, place order
+    Note over DB: place_order() checks the real prices
+    DB-->>K: New order (realtime)
+    K->>DB: Start preparing, then mark ready
+    DB-->>C: Status updates live
+    DB-->>W: Order ready to serve
+    W->>DB: Mark served
+    C->>DB: Call waiter / request bill
+    DB-->>W: Table call (realtime)
+    C->>DB: Rate the meal
 ```
 
 ---
 
-## Pages
+## 🗺️ Pages
 
 | Page | For | Status | Owner |
-|---|---|---|---|
-| `index.html` | everyone | ✅ done | Mahnoor |
-| `menu.html` | customer | ✅ done | Mahnoor |
-| `track.html` | customer | ✅ done | Mahnoor |
-| `bill.html` | customer | ✅ done | Mahnoor |
-| `qr.html` | admin | ✅ done | Mahnoor |
-| `login.html` | staff | ✅ done | shared |
-| `kitchen.html` | kitchen | 🟡 starter | Hala |
-| `waiter.html` | waiter | 🟡 starter | Hala |
-| `admin.html` | admin | ⬜ to do | Hala |
+|---|---|:-:|---|
+| `index.html` | everyone | ✅ | Mahnoor |
+| `menu.html` | customer | ✅ | Mahnoor |
+| `track.html` | customer | ✅ | Mahnoor |
+| `bill.html` | customer | ✅ | Mahnoor |
+| `qr.html` | admin | ✅ | Mahnoor |
+| `login.html` | staff | ✅ | shared |
+| `kitchen.html` | kitchen | 🟡 | Hala |
+| `waiter.html` | waiter | 🟡 | Hala |
+| `admin.html` | admin | ⬜ | Hala |
 
 ---
 
-## Tech stack
+## 🛠️ Tech stack
 
 | Part | Technology |
 |---|---|
-| Front end | HTML, CSS, JavaScript (no framework, no build step) |
+| Front end | HTML, CSS and JavaScript (no framework, no build step) |
 | Database | Supabase (PostgreSQL) with Row Level Security |
 | Login | Supabase Authentication |
 | Live updates | Supabase Realtime |
@@ -101,14 +182,98 @@ Hala's step-by-step guide is in [docs/PARTNER_GUIDE.md](docs/PARTNER_GUIDE.md).
 
 ---
 
-## Project structure
+## 🚀 Run it locally
+
+No installation needed. In the project folder run:
+
+```bash
+python -m http.server 5500
+```
+
+Then open **<http://localhost:5500>**.
+
+> [!TIP]
+> Until the Supabase keys are added, the site runs in **demo mode** and saves data in your browser only.
+> To see the live flow, open `menu.html?table=1` in one tab and `kitchen.html` in another.
+> In demo mode any email and password logs in, and you pick the role.
+
+---
+
+## 🗄️ Connect the database (Supabase)
+
+1. Create a free project at <https://supabase.com>.
+2. Open **SQL Editor → New query**, paste the whole of [`supabase/schema.sql`](supabase/schema.sql) and click **Run**.
+3. Go to **Project Settings → API** and copy the **Project URL** and the **anon public** key into [`js/config.js`](js/config.js).
+4. Create staff accounts in **Authentication → Users → Add user**, then give each one a role:
+   ```sql
+   insert into profiles (id, full_name, role) values ('<user-uid>', 'Kitchen Demo', 'kitchen');
+   ```
+
+> [!WARNING]
+> Only the **anon public** key belongs in the website. Never put the `service_role` key in `config.js`.
+
+<details>
+<summary><b>📦 Database tables</b></summary>
+<br>
+
+| Table | Stores |
+|---|---|
+| `categories` | menu sections (Starters, BBQ, …) |
+| `menu_items` | dishes, prices, prep time, availability |
+| `restaurant_tables` | table numbers and seats |
+| `orders` | one row per order, with table and status |
+| `order_items` | dishes inside each order (price saved at order time) |
+| `waiter_requests` | "call waiter" requests from tables |
+| `bills` | bill requests and how many ways they were split |
+| `feedback` | star ratings and comments for served orders |
+| `profiles` | staff members and their roles |
+
+</details>
+
+<details>
+<summary><b>🔒 Security</b></summary>
+<br>
+
+- Customers never send prices. The `place_order()` function reads the real prices from the database.
+- Row Level Security lets customers read the menu, place orders, call a waiter and rate served orders.
+- Only signed-in staff can change orders, and only the admin can edit the menu, tables and staff.
+
+</details>
+
+---
+
+## ☁️ Deploy (Vercel)
+
+1. Sign in at <https://vercel.com> with GitHub.
+2. **Add New → Project**, choose this repository and click **Deploy** (no framework, no build command).
+3. Every push to `main` redeploys automatically.
+4. Open `/qr.html` on the live site and print the QR codes, so they point to the live address.
+
+---
+
+## 🔑 Demo accounts
+
+_Filled in after the Supabase staff users are created._
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | | |
+| Kitchen | | |
+| Waiter | | |
+
+---
+
+## 📁 Project structure
+
+<details>
+<summary><b>Show the folder tree</b></summary>
 
 ```
 dinesmart-360/
 ├── index.html            landing page
 ├── menu.html             customer menu + cart
-├── track.html            order tracking + waiter call
-├── bill.html             bill + split bill
+├── track.html            order tracking + waiter call + ratings
+├── bill.html             bill + split bill + digital receipt
 ├── qr.html               printable table QR codes
 ├── login.html            staff login
 ├── kitchen.html          kitchen display        (Hala)
@@ -127,7 +292,7 @@ dinesmart-360/
 │   ├── budget.js         budget meal suggestions
 │   ├── receipt.js        digital receipt
 │   ├── menu.js           menu page logic
-│   ├── track.js          tracking page logic
+│   ├── track.js          tracking + ratings page logic
 │   ├── bill.js           bill + split logic
 │   ├── qr.js             QR code generation
 │   └── staff.js          staff login guard
@@ -135,78 +300,17 @@ dinesmart-360/
 │   └── schema.sql        tables, security rules, place_order(), seed data
 └── docs/
     ├── DineSmart360_Guide.pdf
-    └── PARTNER_GUIDE.md
+    ├── PARTNER_GUIDE.md
+    └── screenshots/
 ```
 
----
-
-## Run it on your computer
-
-No installation needed. In the project folder run:
-
-```
-python -m http.server 5500
-```
-
-Then open <http://localhost:5500>.
-
-Until Supabase keys are added, the site runs in **demo mode**: data is saved in your browser only. To see the live flow, open `menu.html?table=1` in one tab and `kitchen.html` in another. In demo mode any email and password logs in, and you pick the role.
+</details>
 
 ---
 
-## Connect the real database (Supabase)
+## 🤝 Working together
 
-1. Create a free project at <https://supabase.com>.
-2. Open **SQL Editor → New query**, paste the whole of [`supabase/schema.sql`](supabase/schema.sql) and click **Run**.
-3. Go to **Project Settings → API** and copy the **Project URL** and the **anon public** key into [`js/config.js`](js/config.js).
-   *Never* put the `service_role` key in the website.
-4. Create staff accounts in **Authentication → Users → Add user**, then give each a role:
-   ```sql
-   insert into profiles (id, full_name, role) values ('<user-uid>', 'Kitchen Demo', 'kitchen');
-   ```
-
-### Database tables
-
-| Table | Stores |
-|---|---|
-| `categories` | menu sections (Starters, BBQ, …) |
-| `menu_items` | dishes, prices, prep time, availability |
-| `restaurant_tables` | table numbers and seats |
-| `orders` | one row per order, with table and status |
-| `order_items` | dishes inside each order (price saved at order time) |
-| `waiter_requests` | "call waiter" requests from tables |
-| `bills` | bill requests and how many ways they were split |
-| `feedback` | star ratings and comments for served orders |
-| `profiles` | staff members and their roles |
-
-**Security:** customers never send prices. The `place_order()` function reads the real prices from the database. Row Level Security lets customers read the menu and place orders, while only signed-in staff can change orders and only the admin can edit the menu.
-
----
-
-## Deploy (Vercel)
-
-1. Sign in at <https://vercel.com> with GitHub.
-2. **Add New → Project**, choose this repository and click **Deploy** (no framework, no build command).
-3. Every push to `main` redeploys automatically.
-4. Open `/qr.html` on the live site and print the QR codes, so they point to the live address.
-
----
-
-## Demo accounts
-
-_Filled in after the Supabase staff users are created._
-
-| Role | Email | Password |
-|---|---|---|
-| Admin | | |
-| Kitchen | | |
-| Waiter | | |
-
----
-
-## Working together
-
-```
+```bash
 git pull                          # always first
 # ...make your changes...
 git add .
@@ -216,10 +320,10 @@ git push
 
 - Each member commits **their own** work from **their own** GitHub account.
 - Small commits with clear messages, e.g. `Add sales chart to admin dashboard`.
-- Mahnoor works in the customer files; Hala works in the kitchen, waiter and admin files. Talk first before editing `js/db.js` or `css/style.css` at the same time.
+- Mahnoor works in the customer files and Hala works in the kitchen, waiter and admin files. Talk first before editing `js/db.js` or `css/style.css` at the same time.
 
 ---
 
-## Ideas for later
-
-- Show customer ratings and feedback on the admin dashboard (`DB.listFeedback()` is ready)
+<div align="center">
+<sub>Made with ☕ and 🍛 in Islamabad · DineSmart 360 · Fall 2026</sub>
+</div>
