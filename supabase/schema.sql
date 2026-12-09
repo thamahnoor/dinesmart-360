@@ -184,26 +184,26 @@ insert into categories (id, name, sort) values
 on conflict (id) do nothing;
 select setval('categories_id_seq', (select max(id) from categories));
 
-insert into menu_items (id, category_id, name, description, price, prep_minutes, icon) values
-  (1,1,'Chicken Corn Soup','Classic thick soup with shredded chicken and sweet corn.',450,8,'🍲'),
-  (2,1,'Samosa Platter','Four crispy potato samosas with mint and tamarind chutney.',380,10,'🥟'),
-  (3,1,'Fries','Golden fries with house masala seasoning.',300,7,'🍟'),
-  (4,2,'Chicken Karahi (Half)','Tomato and green chilli karahi cooked fresh in the wok.',1450,25,'🍛'),
-  (5,2,'Mutton Karahi (Half)','Tender mutton in a rich, ginger-forward karahi gravy.',2400,30,'🍖'),
-  (6,2,'Daal Mash','Butter tarka white lentils, slow cooked.',650,12,'🥣'),
-  (7,2,'Chicken Handi','Creamy boneless chicken handi with fresh coriander.',1350,20,'🍲'),
-  (8,3,'Seekh Kebab (4 pcs)','Charcoal grilled minced beef kebabs.',900,18,'🍢'),
-  (9,3,'Chicken Tikka','Leg piece marinated overnight, grilled on coals.',650,20,'🍗'),
-  (10,3,'Malai Boti','Soft, creamy boneless chicken cubes.',950,18,'🍢'),
-  (11,4,'Chicken Biryani','Fragrant basmati rice layered with spiced chicken.',750,10,'🍚'),
-  (12,4,'Garlic Naan','Tandoor naan brushed with garlic butter.',120,5,'🫓'),
-  (13,4,'Roghni Naan','Soft naan topped with sesame seeds.',100,5,'🫓'),
-  (14,5,'Mint Margarita','Fresh mint, lemon and crushed ice.',350,4,'🍹'),
-  (15,5,'Sweet Lassi','Chilled yoghurt drink, lightly sweet.',280,3,'🥛'),
-  (16,5,'Doodh Patti Chai','Strong milk tea brewed the desi way.',150,5,'☕'),
-  (17,5,'Mineral Water','500 ml bottle.',90,1,'💧'),
-  (18,6,'Gulab Jamun (2 pcs)','Warm milk dumplings in rose syrup.',250,4,'🍮'),
-  (19,6,'Kheer','Slow cooked rice pudding with pistachio.',300,3,'🍨')
+insert into menu_items (id, category_id, name, description, price, prep_minutes, icon, image_url) values
+  (1,1,'Chicken Corn Soup','Classic thick soup with shredded chicken and sweet corn.',450,8,'🍲','images/menu/chicken-corn-soup.jpg'),
+  (2,1,'Samosa Platter','Four crispy potato samosas with mint and tamarind chutney.',380,10,'🥟','images/menu/samosa.jpg'),
+  (3,1,'Fries','Golden fries with house masala seasoning.',300,7,'🍟','images/menu/fries.jpg'),
+  (4,2,'Chicken Karahi (Half)','Tomato and green chilli karahi cooked fresh in the wok.',1450,25,'🍛','images/menu/chicken-karahi.jpg'),
+  (5,2,'Mutton Karahi (Half)','Tender mutton in a rich, ginger-forward karahi gravy.',2400,30,'🍖','images/menu/mutton-karahi.jpg'),
+  (6,2,'Daal Mash','Butter tarka white lentils, slow cooked.',650,12,'🥣','images/menu/daal-mash.jpg'),
+  (7,2,'Chicken Handi','Creamy boneless chicken handi with fresh coriander.',1350,20,'🍲','images/menu/chicken-handi.jpg'),
+  (8,3,'Seekh Kebab (4 pcs)','Charcoal grilled minced beef kebabs.',900,18,'🍢','images/menu/seekh-kebab.jpg'),
+  (9,3,'Chicken Tikka','Leg piece marinated overnight, grilled on coals.',650,20,'🍗','images/menu/chicken-tikka.jpg'),
+  (10,3,'Malai Boti','Soft, creamy boneless chicken cubes.',950,18,'🍢','images/menu/malai-boti.jpg'),
+  (11,4,'Chicken Biryani','Fragrant basmati rice layered with spiced chicken.',750,10,'🍚','images/menu/chicken-biryani.jpg'),
+  (12,4,'Garlic Naan','Tandoor naan brushed with garlic butter.',120,5,'🫓','images/menu/garlic-naan.jpg'),
+  (13,4,'Roghni Naan','Soft naan topped with sesame seeds.',100,5,'🫓','images/menu/roghni-naan.jpg'),
+  (14,5,'Mint Margarita','Fresh mint, lemon and crushed ice.',350,4,'🍹','images/menu/mint-margarita.jpg'),
+  (15,5,'Sweet Lassi','Chilled yoghurt drink, lightly sweet.',280,3,'🥛','images/menu/sweet-lassi.jpg'),
+  (16,5,'Doodh Patti Chai','Strong milk tea brewed the desi way.',150,5,'☕','images/menu/chai.jpg'),
+  (17,5,'Mineral Water','500 ml bottle.',90,1,'💧','images/menu/mineral-water.jpg'),
+  (18,6,'Gulab Jamun (2 pcs)','Warm milk dumplings in rose syrup.',250,4,'🍮','images/menu/gulab-jamun.jpg'),
+  (19,6,'Kheer','Slow cooked rice pudding with pistachio.',300,3,'🍨','images/menu/kheer.jpg')
 on conflict (id) do nothing;
 select setval('menu_items_id_seq', (select max(id) from menu_items));
 
