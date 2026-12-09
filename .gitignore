@@ -1,0 +1,13 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# local env files (never commit secrets)
+.env
+.env.*
+
+# Vercel
+.vercel

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>DineSmart 360 | QR Ordering & Kitchen Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><span class="brand-mark">DS</span> DineSmart <span class="light">360</span></a>
+      <nav class="nav">
+        <a href="menu.html?table=1">Menu</a>
+        <a href="qr.html">Table QR Codes</a>
+        <a href="login.html">Staff Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge badge-ready">Restaurant QR Ordering</span>
+        <h1 style="margin-top:0.8rem">Scan, order and eat. <em>No waiting for the menu.</em></h1>
+        <p class="lead">DineSmart 360 lets guests order from their own phone. Orders go straight to the kitchen screen, and guests can see when their food is on the way.</p>
+        <div class="row wrap" style="margin-top:1.5rem">
+          <a class="btn btn-primary" href="menu.html?table=1">Try it as Table 1</a>
+          <a class="btn" href="qr.html">Print table QR codes</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>How it works</h3>
+        <ol class="hero-steps">
+          <li><span class="step-no">1</span><div><strong>Scan the QR on your table</strong><br><span class="muted small">Every table has its own code, so the kitchen knows where to send food.</span></div></li>
+          <li><span class="step-no">2</span><div><strong>Pick your food</strong><br><span class="muted small">Browse the menu, add items to the cart and place the order.</span></div></li>
+          <li><span class="step-no">3</span><div><strong>Track it live</strong><br><span class="muted small">See when it's received, being prepared, ready and served.</span></div></li>
+          <li><span class="step-no">4</span><div><strong>Split the bill</strong><br><span class="muted small">Divide the bill equally or item by item.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">One platform, four roles</h2>
+      <div class="grid grid-4">
+        <a class="card role-card" href="menu.html?table=1">
+          <div class="role-icon">📱</div>
+          <h3>Customer</h3>
+          <p class="muted small">View the menu, place orders, track them and split the bill.</p>
+          <span class="go">Open menu →</span>
+        </a>
+        <a class="card role-card" href="kitchen.html">
+          <div class="role-icon">👨‍🍳</div>
+          <h3>Kitchen Staff</h3>
+          <p class="muted small">See new orders right away and update their status.</p>
+          <span class="go">Kitchen display →</span>
+        </a>
+        <a class="card role-card" href="waiter.html">
+          <div class="role-icon">🛎️</div>
+          <h3>Waiter</h3>
+          <p class="muted small">Get table calls and serve orders when they're ready.</p>
+          <span class="go">Waiter dashboard →</span>
+        </a>
+        <a class="card role-card" href="admin.html">
+          <div class="role-icon">📊</div>
+          <h3>Admin</h3>
+          <p class="muted small">Manage the menu, tables and staff, and see daily sales.</p>
+          <span class="go">Admin dashboard →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container row between wrap">
+      <span>DineSmart 360 &middot; ICT Lab Project, Bahria University Islamabad</span>
+      <span>Mahnoor Fatima &amp; Hala Zainab &middot; Fall 2026</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script>showModeBanner();</script>
+</body>
+</html>
