@@ -1,0 +1,9 @@
+# Normalise line endings for text files
+* text=auto
+
+# Binary files: never touch their bytes
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
