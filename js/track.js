@@ -43,7 +43,7 @@
 
   function feedbackBox(o) {
     if (Session.rated.includes(o.id)) {
-      return `<p class="feedback-done">⭐ Thanks for rating this order!</p>`;
+      return `<p class="feedback-done"><span class="icon">check_circle</span> Thanks for rating this order!</p>`;
     }
     const d = drafts[o.id] || { rating: 0, comment: "" };
     return `<form class="feedback-form" data-order="${escapeHtml(o.id)}">
@@ -107,7 +107,7 @@
     }
     const ids = Session.orders;
     if (!ids.length) {
-      qs("#orders").innerHTML = `<div class="card empty"><div class="big">🍽️</div>
+      qs("#orders").innerHTML = `<div class="card empty"><span class="icon big">restaurant</span>
         <h3>No orders yet</h3><p>Your orders will show up here once you place them.</p>
         <a class="btn btn-primary" href="menu.html">Go to menu</a></div>`;
       return;

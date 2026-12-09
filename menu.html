@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>Menu | DineSmart 360</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/theme.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -33,7 +33,7 @@
         <input type="search" id="search" placeholder="Search dishes..." style="margin-left:auto" aria-label="Search dishes">
       </div>
       <details class="card budget-card" id="budgetCard">
-        <summary>💰 Meal ideas for your budget</summary>
+        <summary><span class="icon">savings</span> Meal ideas for your budget</summary>
         <form id="budgetForm" class="budget-form">
           <div class="field">
             <label for="budgetAmount">Budget (Rs., with tax)</label>
@@ -70,7 +70,7 @@
           <div class="row grand"><span>Total</span><span id="total">-</span></div>
           <p class="muted small" style="margin-top:0.4rem" id="eta"></p>
         </div>
-        <button class="btn btn-accent btn-block" id="placeOrder" style="margin-top:0.8rem">Place order</button>
+        <button class="btn btn-primary btn-block" id="placeOrder" style="margin-top:0.8rem">Place order</button>
       </div>
     </aside>
   </main>

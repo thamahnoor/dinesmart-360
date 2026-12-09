@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>DineSmart 360 | QR Ordering & Kitchen Display</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0,0&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/theme.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -22,55 +22,87 @@
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
+  <main>
+    <section class="container hero">
       <div>
-        <span class="badge badge-ready">Restaurant QR Ordering</span>
-        <h1 style="margin-top:0.8rem">Scan, order and eat. <em>No waiting for the menu.</em></h1>
-        <p class="lead">DineSmart 360 lets guests order from their own phone. Orders go straight to the kitchen screen, and guests can see when their food is on the way.</p>
-        <div class="row wrap" style="margin-top:1.5rem">
-          <a class="btn btn-primary" href="menu.html?table=1">Try it as Table 1</a>
-          <a class="btn" href="qr.html">Print table QR codes</a>
+        <span class="eyebrow">Restaurant QR ordering</span>
+        <h1>Scan, order and eat. <em>No waiting for the menu.</em></h1>
+        <p class="lead">Guests order from their own phone. Orders go straight to the kitchen screen, and everyone can see when the food is on its way.</p>
+        <div class="row wrap" style="margin-top:1.75rem">
+          <a class="btn btn-primary" href="menu.html?table=1"><span class="icon">restaurant_menu</span> Try it as Table 1</a>
+          <a class="btn" href="qr.html"><span class="icon">qr_code_2</span> Print table QR codes</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>19</strong><span>dishes on the menu</span></div>
+          <div><strong>4</strong><span>roles, one platform</span></div>
+          <div><strong>Live</strong><span>order status</span></div>
         </div>
       </div>
-      <div class="hero-card">
-        <h3>How it works</h3>
-        <ol class="hero-steps">
-          <li><span class="step-no">1</span><div><strong>Scan the QR on your table</strong><br><span class="muted small">Every table has its own code, so the kitchen knows where to send food.</span></div></li>
-          <li><span class="step-no">2</span><div><strong>Pick your food</strong><br><span class="muted small">Browse the menu, add items to the cart and place the order.</span></div></li>
-          <li><span class="step-no">3</span><div><strong>Track it live</strong><br><span class="muted small">See when it's received, being prepared, ready and served.</span></div></li>
-          <li><span class="step-no">4</span><div><strong>Split the bill</strong><br><span class="muted small">Divide the bill equally or item by item.</span></div></li>
-        </ol>
+      <figure class="hero-figure" style="margin:0">
+        <img src="images/menu/chicken-tikka.jpg" alt="Chicken tikka with naan and salad">
+        <div class="float-card">
+          <span class="icon">check_circle</span>
+          <div><strong>Table 4 · Order ready</strong><span class="muted small">2 × Chicken Tikka, 2 × Garlic Naan</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="band">
+      <div class="container section">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-lead">From the table to the kitchen and back, without paper menus or waving for a waiter.</p>
+        <div class="grid grid-4 steps">
+          <div class="step"><span class="num">01</span><h3>Scan the table QR</h3><p>Every table has its own code, so the kitchen knows where to send the food.</p></div>
+          <div class="step"><span class="num">02</span><h3>Pick your food</h3><p>Browse the menu, get suggestions that fit your budget, and place the order.</p></div>
+          <div class="step"><span class="num">03</span><h3>Track it live</h3><p>See when the order is received, being prepared, ready and served.</p></div>
+          <div class="step"><span class="num">04</span><h3>Split and rate</h3><p>Split the bill equally or by item, get a digital receipt and rate the meal.</p></div>
+        </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2 class="section-title">One platform, four roles</h2>
-      <div class="grid grid-4">
-        <a class="card role-card" href="menu.html?table=1">
-          <div class="role-icon">📱</div>
-          <h3>Customer</h3>
-          <p class="muted small">View the menu, place orders, track them and split the bill.</p>
-          <span class="go">Open menu →</span>
-        </a>
-        <a class="card role-card" href="kitchen.html">
-          <div class="role-icon">👨‍🍳</div>
-          <h3>Kitchen Staff</h3>
-          <p class="muted small">See new orders right away and update their status.</p>
-          <span class="go">Kitchen display →</span>
-        </a>
-        <a class="card role-card" href="waiter.html">
-          <div class="role-icon">🛎️</div>
-          <h3>Waiter</h3>
-          <p class="muted small">Get table calls and serve orders when they're ready.</p>
-          <span class="go">Waiter dashboard →</span>
-        </a>
-        <a class="card role-card" href="admin.html">
-          <div class="role-icon">📊</div>
-          <h3>Admin</h3>
-          <p class="muted small">Manage the menu, tables and staff, and see daily sales.</p>
-          <span class="go">Admin dashboard →</span>
-        </a>
+    <section class="container section">
+      <h2 class="section-title">From our kitchen</h2>
+      <p class="section-lead">Karahi, BBQ, fresh naan and desi desserts, cooked to order.</p>
+      <div class="dish-strip">
+        <figure><img src="images/menu/chicken-karahi.jpg" alt="" loading="lazy"><figcaption>Chicken Karahi</figcaption></figure>
+        <figure><img src="images/menu/seekh-kebab.jpg" alt="" loading="lazy"><figcaption>Seekh Kebab</figcaption></figure>
+        <figure><img src="images/menu/chicken-biryani.jpg" alt="" loading="lazy"><figcaption>Chicken Biryani</figcaption></figure>
+        <figure><img src="images/menu/samosa.jpg" alt="" loading="lazy"><figcaption>Samosa Platter</figcaption></figure>
+        <figure><img src="images/menu/roghni-naan.jpg" alt="" loading="lazy"><figcaption>Fresh Naan</figcaption></figure>
+        <figure><img src="images/menu/gulab-jamun.jpg" alt="" loading="lazy"><figcaption>Gulab Jamun</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container section">
+        <h2 class="section-title">One platform, four roles</h2>
+        <p class="section-lead">Customers, kitchen staff, waiters and the admin all work from the same live data.</p>
+        <div class="grid grid-4">
+          <a class="card role-card" href="menu.html?table=1">
+            <div class="role-icon"><span class="icon">smartphone</span></div>
+            <h3>Customer</h3>
+            <p class="muted small">View the menu, place orders, track them and split the bill.</p>
+            <span class="go">Open menu →</span>
+          </a>
+          <a class="card role-card" href="kitchen.html">
+            <div class="role-icon"><span class="icon">skillet</span></div>
+            <h3>Kitchen staff</h3>
+            <p class="muted small">See new orders right away and update their status.</p>
+            <span class="go">Kitchen display →</span>
+          </a>
+          <a class="card role-card" href="waiter.html">
+            <div class="role-icon"><span class="icon">room_service</span></div>
+            <h3>Waiter</h3>
+            <p class="muted small">Get table calls and serve orders when they're ready.</p>
+            <span class="go">Waiter dashboard →</span>
+          </a>
+          <a class="card role-card" href="admin.html">
+            <div class="role-icon"><span class="icon">monitoring</span></div>
+            <h3>Admin</h3>
+            <p class="muted small">Manage the menu, tables and staff, and see daily sales.</p>
+            <span class="go">Admin dashboard →</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
@@ -78,7 +110,7 @@
   <footer class="site-footer">
     <div class="container row between wrap">
       <span>DineSmart 360 &middot; ICT Lab Project, Bahria University Islamabad</span>
-      <span>Mahnoor Fatima &amp; Hala Zainab &middot; Fall 2026</span>
+      <span>Mahnoor Fatima &amp; Hala Zainab &middot; Fall 2026 &middot; <a href="images/CREDITS.md">Photo credits</a></span>
     </div>
   </footer>
 

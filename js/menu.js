@@ -9,7 +9,7 @@
   const table = Session.table;
 
   if (!table) {
-    qs("#menu").innerHTML = `<div class="card empty"><div class="big">📷</div>
+    qs("#menu").innerHTML = `<div class="card empty"><span class="icon big">qr_code_scanner</span>
       <h3>Please scan the QR code on your table</h3>
       <p>The code tells us where to bring your food.</p>
       <a class="btn btn-primary" href="menu.html?table=1">Continue as Table 1 (demo)</a></div>`;
@@ -62,7 +62,7 @@
         : `<div class="qty"><button data-minus="${item.id}" aria-label="Remove one">−</button><span>${q}</span><button data-add="${item.id}" aria-label="Add one">+</button></div>`;
 
     return `<article class="item-card ${item.is_available ? "" : "unavailable"}">
-      <div class="item-thumb">${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="">` : (item.icon || "🍽️")}</div>
+      <div class="item-thumb">${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" loading="lazy">` : `<span class="icon">restaurant</span>`}</div>
       <div class="item-body">
         <h3>${escapeHtml(item.name)}</h3>
         <p>${escapeHtml(item.description || "")}</p>
@@ -82,7 +82,7 @@
     );
 
     if (!matches.length) {
-      qs("#menu").innerHTML = `<div class="empty"><div class="big">🔍</div>No dishes found.</div>`;
+      qs("#menu").innerHTML = `<div class="empty"><span class="icon big">search_off</span>No dishes found.</div>`;
       return;
     }
 
@@ -102,7 +102,7 @@
   function renderCart() {
     const t = Cart.totals(menu);
     if (!t.lines.length) {
-      qs("#cartList").innerHTML = `<li class="empty"><div class="big">🛒</div>Your cart is empty.<br><span class="small">Add something tasty from the menu.</span></li>`;
+      qs("#cartList").innerHTML = `<li class="empty"><span class="icon big">shopping_cart</span>Your cart is empty.<br><span class="small">Add something tasty from the menu.</span></li>`;
       qs("#cartFooter").classList.add("hidden");
     } else {
       qs("#cartList").innerHTML = t.lines.map((l) => `
@@ -126,9 +126,9 @@
   function renderSuggestions(lines) {
     const picks = Recommend.forCart(lines, menu, categories, pairs);
     qs("#suggestions").innerHTML = picks.length ? `<div class="suggest-box">
-      <div class="suggest-title">✨ You might also like</div>
+      <div class="suggest-title">You might also like</div>
       ${picks.map((p) => `<div class="suggest-line">
-        <span class="suggest-icon">${p.item.icon || "🍽️"}</span>
+        <span class="suggest-thumb">${p.item.image_url ? `<img src="${escapeHtml(p.item.image_url)}" alt="">` : ""}</span>
         <div class="suggest-text"><div class="name">${escapeHtml(p.item.name)}</div><div class="muted small">${escapeHtml(p.reason)} · ${money(p.item.price)}</div></div>
         <button class="btn btn-sm" data-add="${p.item.id}" aria-label="Add ${escapeHtml(p.item.name)}">+ Add</button>
       </div>`).join("")}</div>` : "";
@@ -158,7 +158,7 @@
     }
     qs("#budgetResults").innerHTML = `<div class="budget-plans">${budgetPlans.map((p, i) => `
       <div class="budget-plan">
-        <ul>${p.lines.map((l) => `<li>${l.qty} × ${l.item.icon || ""} ${escapeHtml(l.item.name)}</li>`).join("")}</ul>
+        <ul>${p.lines.map((l) => `<li>${l.qty} × ${escapeHtml(l.item.name)}</li>`).join("")}</ul>
         <div class="row between">
           <div><strong>${money(p.total)}</strong><div class="muted small">${money(budget - p.total)} left</div></div>
           <button class="btn btn-accent btn-sm" type="button" data-plan="${i}">Add to cart</button>

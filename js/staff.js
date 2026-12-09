@@ -10,7 +10,7 @@ async function requireStaff(allowedRoles) {
   }
   if (allowedRoles && !allowedRoles.includes(staff.role)) {
     document.querySelector("main").innerHTML = `<div class="card empty" style="margin-top:2rem">
-      <div class="big">🔒</div><h3>No access</h3>
+      <span class="icon big">lock</span><h3>No access</h3>
       <p>You are signed in as <strong>${escapeHtml(staff.role)}</strong>. This page is for: ${allowedRoles.join(", ")}.</p>
       <button class="btn" id="switchUser">Sign in as someone else</button></div>`;
     document.getElementById("switchUser").onclick = async () => { await DB.signOut(); location.href = "login.html"; };

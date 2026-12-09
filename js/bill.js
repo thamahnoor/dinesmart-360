@@ -13,7 +13,7 @@
     .filter((o) => o && o.status !== "cancelled");
 
   if (!orders.length) {
-    qs("main").innerHTML = `<h1>Your Bill</h1><div class="card empty"><div class="big">🧾</div>
+    qs("main").innerHTML = `<h1>Your Bill</h1><div class="card empty"><span class="icon big">receipt_long</span>
       <h3>Nothing to pay yet</h3><p>Place an order first and your bill will appear here.</p>
       <a class="btn btn-primary" href="menu.html">Go to menu</a></div>`;
     return;
