@@ -1,4 +1,4 @@
-/* DineSmart 360 - light theme only */
+/* DineSmart 360 - light theme (default) and dark theme */
 
 :root {
   --bg: #faf8f4;
@@ -18,12 +18,55 @@
   --warning-soft: #fdf3dc;
   --info: #2f6db5;
   --info-soft: #e5eefa;
+  --warning-text: #7a5212;
+  --warning-border: #f1e0b5;
   --radius: 14px;
   --radius-sm: 9px;
   --shadow: 0 1px 2px rgba(31, 42, 42, 0.05), 0 4px 14px rgba(31, 42, 42, 0.06);
   --font: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
+
+/* Dark theme: switched on by js/theme.js (data-theme="dark" on <html>) */
+:root[data-theme="dark"] {
+  --bg: #141917;
+  --surface: #1d2422;
+  --surface-2: #26302d;
+  --border: #33403c;
+  --text: #e8ece9;
+  --muted: #9aa5a0;
+  --primary: #3fa58a;
+  --primary-dark: #2f8a72;
+  --primary-soft: #1f3a33;
+  --accent: #e8893f;
+  --accent-soft: #3d2a1a;
+  --danger: #e0625c;
+  --danger-soft: #3d2120;
+  --warning: #d9a03c;
+  --warning-soft: #3a2f17;
+  --warning-text: #f0cf8a;
+  --warning-border: #5a4820;
+  --info: #6fa3e0;
+  --info-soft: #1d2c40;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .ticket .note { color: #f3c79c; }
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.theme-toggle:hover { border-color: var(--primary); }
 
 * { box-sizing: border-box; }
 
@@ -123,11 +166,11 @@ code {
 
 .demo-banner {
   background: var(--warning-soft);
-  color: #7a5212;
+  color: var(--warning-text);
   font-size: 0.82rem;
   padding: 0.45rem 1rem;
   text-align: center;
-  border-bottom: 1px solid #f1e0b5;
+  border-bottom: 1px solid var(--warning-border);
 }
 
 /* ---------- Buttons ---------- */
@@ -177,7 +220,7 @@ input, select, textarea {
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
 }
 input:focus, select:focus, textarea:focus, .btn:focus-visible {
@@ -432,7 +475,7 @@ textarea { resize: vertical; min-height: 70px; }
 .assign-item .people { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.35rem; }
 .person-toggle {
   border: 1px solid var(--border);
-  background: #fff;
+  background: var(--surface);
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
   font: inherit;

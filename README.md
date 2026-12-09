@@ -40,7 +40,7 @@ Hala's step-by-step guide is in [docs/PARTNER_GUIDE.md](docs/PARTNER_GUIDE.md).
 - **Admin dashboard:** menu, tables, staff, daily sales report with Chart.js (to do, Hala)
 
 ### Design
-- Clean **light theme** only: cream background, white cards, green and orange accents
+- Clean **light theme** (cream background, white cards, green and orange accents) plus a **dark mode** toggle in the header; the choice is remembered and follows the device setting on first visit
 - Works on phones (customers) and big screens (kitchen)
 
 ---
@@ -107,8 +107,9 @@ dinesmart-360/
 ├── waiter.html           waiter dashboard       (Hala)
 ├── admin.html            admin dashboard        (Hala)
 ├── css/
-│   └── style.css         the light theme for every page
+│   └── style.css         light + dark theme for every page
 ├── js/
+│   ├── theme.js          dark / light mode toggle
 │   ├── config.js         Supabase URL + anon key (empty = demo mode)
 │   ├── db.js             ALL database calls (Supabase or demo)
 │   ├── utils.js          helpers, money format, table session
