@@ -1,0 +1,208 @@
+// DineSmart 360 - data layer
+// -----------------------------------------------------------
+// Every page talks to the database only through window.DB.
+// If Supabase keys are set in config.js we use Supabase,
+// otherwise we fall back to a localStorage "demo database"
+// so the site can be tried without any setup.
+
+(function () {
+  const cfg = window.APP_CONFIG || {};
+  const useSupabase = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase);
+  const ORDER_STATUSES = ["pending", "preparing", "ready", "served"];
+
+  // ---------- Supabase implementation ----------
+  function supabaseDB() {
+    const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+
+    async function run(query) {
+      const { data, error } = await query;
+      if (error) throw new Error(error.message);
+      return data;
+    }
+
+    return {
+      mode: "supabase",
+      client: sb,
+
+      getCategories: () => run(sb.from("categories").select("*").order("sort")),
+      getMenu: () => run(sb.from("menu_items").select("*").order("id")),
+      getTables: () => run(sb.from("restaurant_tables").select("*").order("table_no")),
+
+      // Prices and total are calculated inside the database (place_order
+      // function) so a customer cannot change the price from the browser.
+      placeOrder: (tableNo, items, note) =>
+        run(sb.rpc("place_order", {
+          p_table_no: tableNo,
+          p_items: items.map((i) => ({ menu_item_id: i.id, qty: i.qty })),
+          p_note: note || null
+        })),
+
+      getOrder: (id) => run(sb.from("orders").select("*, order_items(*)").eq("id", id).single()),
+
+      listOrders: (statuses) =>
+        run(sb.from("orders").select("*, order_items(*)")
+          .in("status", statuses || ORDER_STATUSES)
+          .order("created_at", { ascending: true })),
+
+      updateOrderStatus: (id, status) => run(sb.from("orders").update({ status }).eq("id", id)),
+
+      callWaiter: (tableNo, reason) =>
+        run(sb.from("waiter_requests").insert({ table_no: tableNo, reason })),
+
+      listWaiterRequests: () =>
+        run(sb.from("waiter_requests").select("*").eq("status", "open").order("created_at")),
+
+      resolveWaiterRequest: (id) =>
+        run(sb.from("waiter_requests").update({ status: "done" }).eq("id", id)),
+
+      requestBill: (tableNo, orderIds, splitCount, total) =>
+        run(sb.from("bills").insert({
+          table_no: tableNo, order_ids: orderIds, split_count: splitCount, total
+        })),
+
+      subscribe(table, callback) {
+        const channel = sb.channel("rt-" + table + "-" + Math.random().toString(36).slice(2))
+          .on("postgres_changes", { event: "*", schema: "public", table }, callback)
+          .subscribe();
+        return () => sb.removeChannel(channel);
+      },
+
+      // ----- staff authentication -----
+      async signIn(email, password) {
+        await run(sb.auth.signInWithPassword({ email, password }));
+      },
+      async signOut() { await sb.auth.signOut(); },
+      async currentStaff() {
+        const { data } = await sb.auth.getSession();
+        if (!data.session) return null;
+        const profile = await run(sb.from("profiles").select("*").eq("id", data.session.user.id).maybeSingle());
+        return profile || { id: data.session.user.id, role: "unknown", full_name: data.session.user.email };
+      }
+    };
+  }
+
+  // ---------- Demo (localStorage) implementation ----------
+  function demoDB() {
+    const KEY = "ds360_demo_db";
+    const STAFF_KEY = "ds360_demo_staff";
+    const listeners = {};
+
+    function load() {
+      let db = null;
+      try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; }
+      if (!db) {
+        db = {
+          categories: window.SEED.categories,
+          menu_items: window.SEED.menu_items,
+          restaurant_tables: window.SEED.restaurant_tables,
+          orders: [], order_items: [], waiter_requests: [], bills: [], nextId: 1
+        };
+        localStorage.setItem(KEY, JSON.stringify(db));
+      }
+      return db;
+    }
+
+    function save(db, changedTable) {
+      localStorage.setItem(KEY, JSON.stringify(db));
+      emit(changedTable);
+    }
+
+    function emit(table) {
+      (listeners[table] || []).forEach((cb) => cb({ table }));
+    }
+
+    // other tabs (e.g. kitchen screen) get notified through the storage event
+    window.addEventListener("storage", (e) => {
+      if (e.key === KEY) Object.keys(listeners).forEach(emit);
+    });
+
+    const uuid = () => (crypto.randomUUID ? crypto.randomUUID()
+      : "id-" + Date.now() + "-" + Math.random().toString(16).slice(2));
+
+    const withItems = (db, order) => ({
+      ...order,
+      order_items: db.order_items.filter((i) => i.order_id === order.id)
+    });
+
+    return {
+      mode: "demo",
+
+      getCategories: async () => load().categories.slice().sort((a, b) => a.sort - b.sort),
+      getMenu: async () => load().menu_items,
+      getTables: async () => load().restaurant_tables,
+
+      async placeOrder(tableNo, items, note) {
+        const db = load();
+        const id = uuid();
+        let total = 0;
+        items.forEach((i) => {
+          const m = db.menu_items.find((x) => x.id === i.id);
+          if (!m) return;
+          total += m.price * i.qty;
+          db.order_items.push({ id: db.nextId++, order_id: id, menu_item_id: m.id, name: m.name, price: m.price, qty: i.qty });
+        });
+        db.orders.push({ id, table_no: tableNo, status: "pending", note: note || null, total, created_at: new Date().toISOString() });
+        save(db, "orders");
+        return id;
+      },
+
+      async getOrder(id) {
+        const db = load();
+        const o = db.orders.find((x) => x.id === id);
+        if (!o) throw new Error("Order not found");
+        return withItems(db, o);
+      },
+
+      async listOrders(statuses) {
+        const db = load();
+        const s = statuses || ORDER_STATUSES;
+        return db.orders.filter((o) => s.includes(o.status)).map((o) => withItems(db, o));
+      },
+
+      async updateOrderStatus(id, status) {
+        const db = load();
+        const o = db.orders.find((x) => x.id === id);
+        if (o) { o.status = status; save(db, "orders"); }
+      },
+
+      async callWaiter(tableNo, reason) {
+        const db = load();
+        db.waiter_requests.push({ id: db.nextId++, table_no: tableNo, reason, status: "open", created_at: new Date().toISOString() });
+        save(db, "waiter_requests");
+      },
+
+      listWaiterRequests: async () => load().waiter_requests.filter((r) => r.status === "open"),
+
+      async resolveWaiterRequest(id) {
+        const db = load();
+        const r = db.waiter_requests.find((x) => x.id === id);
+        if (r) { r.status = "done"; save(db, "waiter_requests"); }
+      },
+
+      async requestBill(tableNo, orderIds, splitCount, total) {
+        const db = load();
+        db.bills.push({ id: db.nextId++, table_no: tableNo, order_ids: orderIds, split_count: splitCount, total, paid: false, created_at: new Date().toISOString() });
+        save(db, "bills");
+      },
+
+      subscribe(table, callback) {
+        (listeners[table] = listeners[table] || []).push(callback);
+        return () => { listeners[table] = listeners[table].filter((c) => c !== callback); };
+      },
+
+      // In demo mode any email/password is accepted; the role is picked on the login page.
+      async signIn(email, password, role) {
+        localStorage.setItem(STAFF_KEY, JSON.stringify({ full_name: email, role: role || "admin" }));
+      },
+      async signOut() { localStorage.removeItem(STAFF_KEY); },
+      async currentStaff() {
+        try { return JSON.parse(localStorage.getItem(STAFF_KEY)); } catch (e) { return null; }
+      },
+
+      resetDemo() { localStorage.removeItem(KEY); }
+    };
+  }
+
+  window.DB = useSupabase ? supabaseDB() : demoDB();
+  window.ORDER_STATUSES = ORDER_STATUSES;
+})();
