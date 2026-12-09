@@ -394,6 +394,14 @@ textarea { resize: vertical; min-height: 70px; }
   border-bottom: 1px solid var(--border);
 }
 .cart-line .name { font-weight: 600; font-size: 0.92rem; }
+.budget-card { margin: 0.9rem 0 0.4rem; padding: 0.8rem 1rem; }
+.budget-card summary { cursor: pointer; font-weight: 600; }
+.budget-form { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin-top: 0.8rem; }
+.budget-form .field { margin: 0; flex: 1 1 140px; }
+.budget-form .field + .field { margin-top: 0; }
+.budget-plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
+.budget-plan { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem; background: var(--surface-2); }
+.budget-plan ul { margin: 0 0 0.6rem; padding-left: 1.1rem; font-size: 0.88rem; }
 .suggest-box { background: var(--primary-soft); border-radius: var(--radius-sm); padding: 0.7rem 0.8rem; margin-bottom: 1rem; }
 .suggest-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; color: var(--primary); }
 .suggest-line { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0; }

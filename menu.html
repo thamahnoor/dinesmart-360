@@ -32,6 +32,21 @@
         </div>
         <input type="search" id="search" placeholder="Search dishes..." style="margin-left:auto" aria-label="Search dishes">
       </div>
+      <details class="card budget-card" id="budgetCard">
+        <summary>💰 Meal ideas for your budget</summary>
+        <form id="budgetForm" class="budget-form">
+          <div class="field">
+            <label for="budgetAmount">Budget (Rs., with tax)</label>
+            <input type="number" id="budgetAmount" min="100" step="100" value="3000" required>
+          </div>
+          <div class="field">
+            <label for="budgetPeople">People</label>
+            <input type="number" id="budgetPeople" min="1" max="12" value="2" required>
+          </div>
+          <button class="btn btn-primary" type="submit">Suggest meals</button>
+        </form>
+        <div id="budgetResults"></div>
+      </details>
       <div class="chips" id="chips"></div>
       <div id="menu"><p class="muted">Loading menu...</p></div>
     </section>
@@ -72,6 +87,7 @@
   <script src="js/utils.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/recommend.js"></script>
+  <script src="js/budget.js"></script>
   <script src="js/menu.js"></script>
 </body>
 </html>

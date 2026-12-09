@@ -143,6 +143,39 @@
     renderCart();
   });
 
+  // ---------- budget meal ideas ----------
+  let budgetPlans = [];
+  qs("#budgetForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const budget = Number(qs("#budgetAmount").value);
+    const people = Math.min(12, Math.max(1, Number(qs("#budgetPeople").value) || 1));
+    const result = Budget.plans(budget, people, menu, categories, window.APP_CONFIG.TAX_RATE || 0);
+    budgetPlans = result.plans;
+    if (!budgetPlans.length) {
+      qs("#budgetResults").innerHTML = `<p class="muted small">No full meal fits that budget for ${people}. ` +
+        `The lowest is about ${money(result.cheapestMeal)}.</p>`;
+      return;
+    }
+    qs("#budgetResults").innerHTML = `<div class="budget-plans">${budgetPlans.map((p, i) => `
+      <div class="budget-plan">
+        <ul>${p.lines.map((l) => `<li>${l.qty} × ${l.item.icon || ""} ${escapeHtml(l.item.name)}</li>`).join("")}</ul>
+        <div class="row between">
+          <div><strong>${money(p.total)}</strong><div class="muted small">${money(budget - p.total)} left</div></div>
+          <button class="btn btn-accent btn-sm" type="button" data-plan="${i}">Add to cart</button>
+        </div>
+      </div>`).join("")}</div>`;
+  });
+
+  qs("#budgetResults").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-plan]");
+    if (!btn) return;
+    budgetPlans[Number(btn.dataset.plan)].lines.forEach((l) => Cart.change(l.item.id, l.qty));
+    renderMenu();
+    renderCart();
+    toast("Meal added to your cart");
+    if (window.innerWidth <= 900) qs("#cartPanel").classList.add("open");
+  });
+
   // mobile cart drawer
   qs("#mobileCartBar").addEventListener("click", () => qs("#cartPanel").classList.add("open"));
   qs("#closeCart").addEventListener("click", () => qs("#cartPanel").classList.remove("open"));
