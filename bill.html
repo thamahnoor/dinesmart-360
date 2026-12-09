@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Bill | DineSmart 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><span class="brand-mark">DS</span> DineSmart <span class="light">360</span></a>
+      <nav class="nav">
+        <span class="table-pill" id="tablePill">Table -</span>
+        <a href="menu.html">Menu</a>
+        <a href="track.html">My Orders</a>
+        <a href="bill.html" class="active">Bill</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="narrow page">
+    <h1>Your Bill</h1>
+    <p class="muted small">All orders from this table visit are added together below.</p>
+
+    <section class="card" id="receipt">
+      <div class="row between">
+        <div><strong>DineSmart 360</strong><br><span class="muted small" id="billMeta"></span></div>
+        <span class="badge badge-ready" id="itemCount"></span>
+      </div>
+      <table class="items-table" style="margin-top:1rem" id="billItems"></table>
+      <div class="totals" style="margin-top:0.75rem">
+        <div class="row"><span>Subtotal</span><span id="subtotal">-</span></div>
+        <div class="row"><span>Service tax (<span id="taxRate"></span>)</span><span id="tax">-</span></div>
+        <div class="row grand"><span>Total</span><span id="total">-</span></div>
+      </div>
+    </section>
+
+    <section class="card no-print" style="margin-top:1.25rem" id="splitCard">
+      <div class="row between wrap">
+        <h2 style="margin:0">Split the bill</h2>
+        <div class="split-tabs" role="tablist">
+          <button class="active" data-mode="equal">Split equally</button>
+          <button data-mode="items">Split by items</button>
+        </div>
+      </div>
+
+      <div class="split-controls" style="margin-top:1rem">
+        <div style="max-width:180px">
+          <label for="people">Number of people</label>
+          <div class="qty"><button id="peopleMinus" aria-label="Fewer people">−</button><span id="people">2</span><button id="peoplePlus" aria-label="More people">+</button></div>
+        </div>
+      </div>
+
+      <div id="equalView"></div>
+      <div id="itemsView" class="hidden">
+        <p class="muted small">Tap who shared each item. Shared items are divided between those people. Tax is shared the same way.</p>
+        <div id="assignList"></div>
+        <h3 style="margin-top:1rem">Each person pays</h3>
+        <div id="itemShares"></div>
+      </div>
+    </section>
+
+    <div class="row wrap no-print" style="margin-top:1.25rem">
+      <button class="btn btn-accent" id="requestBill">Ask waiter for the bill</button>
+      <button class="btn" onclick="window.print()">Print / save receipt</button>
+      <button class="btn btn-ghost" id="newVisit">Start a new visit</button>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/bill.js"></script>
+</body>
+</html>
