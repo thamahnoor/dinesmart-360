@@ -33,6 +33,14 @@ Hala's step-by-step guide is in [docs/PARTNER_GUIDE.md](docs/PARTNER_GUIDE.md).
 - **Waiter call:** call a waiter, ask for water or cutlery with one tap.
 - **Split bill:** split equally, or tap who shared each dish and split by items. Printable receipt.
 
+### Extras from the proposal (done)
+- **Smart recommendations:** the cart suggests dishes, learned from what is often ordered together, plus simple meal rules (bread with curry, a drink, a dessert).
+- **Budget meals:** enter a budget and the number of people, and get complete meal ideas that fit, with one tap to add them to the cart.
+- **Estimated preparation time:** shown on every dish and for the whole cart.
+- **Digital receipt:** receipt number, share, send by WhatsApp or email, or download.
+- **Ratings and feedback:** customers rate each served order (1–5 stars) with an optional comment, stored in the `feedback` table.
+- **Dark and light mode:** toggle in the header on every page.
+
 ### Staff
 - **Staff login** with roles: kitchen, waiter, admin (done)
 - **Kitchen display:** new, preparing and ready columns (starter version, Hala to finish)
@@ -115,6 +123,9 @@ dinesmart-360/
 │   ├── utils.js          helpers, money format, table session
 │   ├── seed.js           demo menu data
 │   ├── cart.js           shopping cart
+│   ├── recommend.js      smart dish recommendations
+│   ├── budget.js         budget meal suggestions
+│   ├── receipt.js        digital receipt
 │   ├── menu.js           menu page logic
 │   ├── track.js          tracking page logic
 │   ├── bill.js           bill + split logic
@@ -165,6 +176,7 @@ Until Supabase keys are added, the site runs in **demo mode**: data is saved in 
 | `order_items` | dishes inside each order (price saved at order time) |
 | `waiter_requests` | "call waiter" requests from tables |
 | `bills` | bill requests and how many ways they were split |
+| `feedback` | star ratings and comments for served orders |
 | `profiles` | staff members and their roles |
 
 **Security:** customers never send prices. The `place_order()` function reads the real prices from the database. Row Level Security lets customers read the menu and place orders, while only signed-in staff can change orders and only the admin can edit the menu.
@@ -208,8 +220,6 @@ git push
 
 ---
 
-## Possible extras (if time allows)
+## Ideas for later
 
-- Smart food recommendations and budget-based meal suggestions
-- Digital receipts by email
-- Customer ratings and feedback
+- Show customer ratings and feedback on the admin dashboard (`DB.listFeedback()` is ready)

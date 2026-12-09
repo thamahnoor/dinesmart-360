@@ -138,6 +138,8 @@ Replace each "To do" box with the real feature.
 
 **d) Staff:** list rows from `profiles` (name + role). Staff accounts themselves are created in the Supabase dashboard.
 
+**e) Customer feedback:** `DB.listFeedback()` already exists (both versions) and returns `{ order_id, table_no, rating, comment, created_at }`, newest first. Show the average rating and the latest comments.
+
 ---
 
 ## Part 4: Shared work (both of us)
