@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Table QR Codes | DineSmart 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><span class="brand-mark">DS</span> DineSmart <span class="light">360</span></a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="qr.html" class="active">Table QR Codes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="row between wrap no-print" style="margin-bottom:1.25rem">
+      <div>
+        <h1 style="margin:0">Table QR Codes</h1>
+        <p class="muted small" style="margin:0">Print these and place one on each table. Scanning opens the menu for that table.</p>
+      </div>
+      <button class="btn btn-primary" onclick="window.print()">Print all</button>
+    </div>
+    <p class="small muted no-print" id="baseInfo"></p>
+    <div class="qr-grid" id="qrGrid"><p class="muted">Loading tables...</p></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/qr.js"></script>
+</body>
+</html>
