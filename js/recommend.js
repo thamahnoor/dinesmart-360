@@ -36,9 +36,11 @@ const Recommend = {
     if (!cartLines.length) return [];
     const inCart = new Set(cartLines.map((l) => String(l.id)));
     const roles = new Set(cartLines.map((l) => this.role(l, categories)));
+    // rice dishes (biryani, pulao) are eaten without naan
+    const needsBread = cartLines.some((l) => this.role(l, categories) === "main" && !/biryani|rice|pulao/i.test(l.name));
 
     const ruleReason = {};
-    if (roles.has("main") && !roles.has("bread")) ruleReason.bread = "Goes well with your main dish";
+    if (needsBread && !roles.has("bread")) ruleReason.bread = "Goes well with your main dish";
     if (!roles.has("drink")) ruleReason.drink = "Something to drink?";
     if (roles.has("main") && !roles.has("dessert")) ruleReason.dessert = "Finish with something sweet";
 
