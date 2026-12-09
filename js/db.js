@@ -60,6 +60,12 @@
           table_no: tableNo, order_ids: orderIds, split_count: splitCount, total
         })),
 
+      submitFeedback: (orderId, tableNo, rating, comment) =>
+        run(sb.from("feedback").insert({ order_id: orderId, table_no: tableNo, rating, comment: comment || null })),
+
+      // staff only (RLS): newest first
+      listFeedback: () => run(sb.from("feedback").select("*").order("created_at", { ascending: false })),
+
       subscribe(table, callback) {
         const channel = sb.channel("rt-" + table + "-" + Math.random().toString(36).slice(2))
           .on("postgres_changes", { event: "*", schema: "public", table }, callback)
@@ -95,10 +101,11 @@
           categories: window.SEED.categories,
           menu_items: window.SEED.menu_items,
           restaurant_tables: window.SEED.restaurant_tables,
-          orders: [], order_items: [], waiter_requests: [], bills: [], nextId: 1
+          orders: [], order_items: [], waiter_requests: [], bills: [], feedback: [], nextId: 1
         };
         localStorage.setItem(KEY, JSON.stringify(db));
       }
+      db.feedback = db.feedback || []; // demo data saved before ratings existed
       return db;
     }
 
@@ -184,6 +191,17 @@
         db.bills.push({ id: db.nextId++, table_no: tableNo, order_ids: orderIds, split_count: splitCount, total, paid: false, created_at: new Date().toISOString() });
         save(db, "bills");
       },
+
+      async submitFeedback(orderId, tableNo, rating, comment) {
+        const db = load();
+        const o = db.orders.find((x) => x.id === orderId);
+        if (!o || o.status !== "served") throw new Error("You can rate an order once it has been served");
+        if (db.feedback.some((f) => f.order_id === orderId)) throw new Error("This order has already been rated");
+        db.feedback.push({ id: db.nextId++, order_id: orderId, table_no: tableNo, rating, comment: comment || null, created_at: new Date().toISOString() });
+        save(db, "feedback");
+      },
+
+      listFeedback: async () => load().feedback.slice().reverse(),
 
       subscribe(table, callback) {
         (listeners[table] = listeners[table] || []).push(callback);

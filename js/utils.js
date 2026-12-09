@@ -60,6 +60,13 @@ const Session = {
     list.push(id);
     localStorage.setItem("ds360_my_orders", JSON.stringify(list));
   },
+  // orders this phone has already rated
+  get rated() {
+    try { return JSON.parse(localStorage.getItem("ds360_rated")) || []; } catch (e) { return []; }
+  },
+  markRated(id) {
+    localStorage.setItem("ds360_rated", JSON.stringify([...Session.rated, id]));
+  },
   clear() {
     localStorage.removeItem("ds360_my_orders");
     localStorage.removeItem("ds360_cart");

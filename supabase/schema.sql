@@ -67,6 +67,16 @@ create table if not exists bills (
   created_at   timestamptz not null default now()
 );
 
+-- customer ratings, one per served order
+create table if not exists feedback (
+  id          serial primary key,
+  order_id    uuid not null unique references orders(id) on delete cascade,
+  table_no    int not null,
+  rating      int not null check (rating between 1 and 5),
+  comment     text check (char_length(comment) <= 500),
+  created_at  timestamptz not null default now()
+);
+
 -- one row per staff member, linked to Supabase Auth users
 create table if not exists profiles (
   id         uuid primary key references auth.users(id) on delete cascade,
@@ -129,6 +139,7 @@ alter table order_items       enable row level security;
 alter table waiter_requests   enable row level security;
 alter table bills             enable row level security;
 alter table profiles          enable row level security;
+alter table feedback          enable row level security;
 
 -- everyone can read the menu and tables
 create policy "public read categories" on categories for select using (true);
@@ -154,6 +165,11 @@ create policy "staff update calls"   on waiter_requests for update using (is_sta
 create policy "customer request bill" on bills for insert with check (true);
 create policy "staff read bills"      on bills for select using (is_staff());
 create policy "staff update bills"    on bills for update using (is_staff()) with check (is_staff());
+
+-- customers can rate an order only after it has been served; staff read ratings
+create policy "customer rate served order" on feedback for insert
+  with check (exists (select 1 from orders o where o.id = order_id and o.status = 'served'));
+create policy "staff read feedback" on feedback for select using (is_staff());
 
 -- staff can read their own profile, admin can read all
 create policy "read own profile" on profiles for select using (id = auth.uid() or is_admin());

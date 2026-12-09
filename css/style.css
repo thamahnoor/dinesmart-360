@@ -402,6 +402,14 @@ textarea { resize: vertical; min-height: 70px; }
 .budget-plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
 .budget-plan { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem; background: var(--surface-2); }
 .budget-plan ul { margin: 0 0 0.6rem; padding-left: 1.1rem; font-size: 0.88rem; }
+.feedback-form { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--border); display: grid; gap: 0.5rem; }
+.feedback-form textarea { min-height: 60px; }
+.feedback-form .btn { justify-self: start; }
+.stars { display: flex; gap: 0.15rem; }
+.star { background: none; border: 0; font-size: 1.7rem; line-height: 1; color: var(--border); cursor: pointer; padding: 0 0.1rem; }
+.star.on { color: #f2b01e; }
+.star:focus-visible { outline: 2px solid var(--primary); border-radius: 4px; }
+.feedback-done { margin: 0.9rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--border); color: var(--primary); font-size: 0.9rem; }
 .suggest-box { background: var(--primary-soft); border-radius: var(--radius-sm); padding: 0.7rem 0.8rem; margin-bottom: 1rem; }
 .suggest-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; color: var(--primary); }
 .suggest-line { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0; }

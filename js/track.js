@@ -34,10 +34,77 @@
         <tr><td><strong>Order total</strong></td><td><strong>${money(o.total)}</strong></td></tr>
       </table>
       ${o.note ? `<p class="small muted" style="margin-top:0.6rem">Note: ${escapeHtml(o.note)}</p>` : ""}
+      ${o.status === "served" ? feedbackBox(o) : ""}
     </article>`;
   }
 
+  // ---------- ratings & feedback (after the food is served) ----------
+  const drafts = {}; // orderId -> { rating, comment } so a refresh keeps what was typed
+
+  function feedbackBox(o) {
+    if (Session.rated.includes(o.id)) {
+      return `<p class="feedback-done">⭐ Thanks for rating this order!</p>`;
+    }
+    const d = drafts[o.id] || { rating: 0, comment: "" };
+    return `<form class="feedback-form" data-order="${escapeHtml(o.id)}">
+      <div class="small"><strong>How was your food?</strong></div>
+      <div class="stars" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map((n) =>
+        `<button type="button" class="star ${n <= d.rating ? "on" : ""}" data-star="${n}" role="radio"
+          aria-checked="${n === d.rating}" aria-label="${n} star${n > 1 ? "s" : ""}">★</button>`).join("")}</div>
+      <textarea name="comment" maxlength="500" placeholder="Anything we should know? (optional)">${escapeHtml(d.comment)}</textarea>
+      <button class="btn btn-primary btn-sm" type="submit">Send feedback</button>
+    </form>`;
+  }
+
+  qs("#orders").addEventListener("click", (e) => {
+    const star = e.target.closest("[data-star]");
+    if (!star) return;
+    const form = star.closest(".feedback-form");
+    const id = form.dataset.order;
+    drafts[id] = { rating: Number(star.dataset.star), comment: form.comment.value };
+    qsa(".star", form).forEach((s) => {
+      const on = Number(s.dataset.star) <= drafts[id].rating;
+      s.classList.toggle("on", on);
+      s.setAttribute("aria-checked", String(Number(s.dataset.star) === drafts[id].rating));
+    });
+  });
+
+  qs("#orders").addEventListener("input", (e) => {
+    const form = e.target.closest(".feedback-form");
+    if (!form) return;
+    const id = form.dataset.order;
+    drafts[id] = { rating: (drafts[id] || {}).rating || 0, comment: form.comment.value };
+  });
+
+  qs("#orders").addEventListener("submit", async (e) => {
+    const form = e.target.closest(".feedback-form");
+    if (!form) return;
+    e.preventDefault();
+    const id = form.dataset.order;
+    const d = drafts[id] || {};
+    if (!d.rating) { toast("Please tap a star first", "error"); return; }
+    const btn = form.querySelector("[type=submit]");
+    btn.disabled = true;
+    try {
+      await DB.submitFeedback(id, table, d.rating, (d.comment || "").trim());
+      Session.markRated(id);
+      delete drafts[id];
+      toast("Thank you for your feedback!");
+      render();
+    } catch (err) {
+      // already rated from another phone at this table: treat as done
+      if (/already|duplicate/i.test(err.message)) { Session.markRated(id); render(); return; }
+      toast("Could not send feedback: " + err.message, "error");
+      btn.disabled = false;
+    }
+  });
+
   async function render() {
+    // don't redraw while the customer is typing feedback
+    if (document.activeElement && document.activeElement.closest(".feedback-form")) {
+      setTimeout(render, 5000);
+      return;
+    }
     const ids = Session.orders;
     if (!ids.length) {
       qs("#orders").innerHTML = `<div class="card empty"><div class="big">🍽️</div>
