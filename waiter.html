@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Waiter Dashboard | DineSmart 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><span class="brand-mark">DS</span> Waiter <span class="light">Dashboard</span></a>
+      <nav class="nav">
+        <span class="muted small" id="staffName"></span>
+        <button class="btn btn-sm" id="signOut">Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    STARTER PAGE - owner: Hala Zainab
+    Working basics: lists table calls and ready orders, and lets the waiter clear them.
+    TODO (Hala):
+      - notification sound for new calls
+      - filter by section / assigned tables
+      - mark bill as paid (bills table)
+  -->
+  <main class="container">
+    <div class="board" style="grid-template-columns:repeat(2,1fr)">
+      <section class="board-col"><h2>Table calls <span class="badge badge-pending" id="countCalls">0</span></h2><div id="calls"></div></section>
+      <section class="board-col"><h2>Ready to serve <span class="badge badge-ready" id="countReady">0</span></h2><div id="ready"></div></section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/staff.js"></script>
+  <script>
+    const empty = `<p class="muted small center" style="margin-top:2rem">All clear</p>`;
+
+    async function render() {
+      const [calls, ready] = await Promise.all([DB.listWaiterRequests(), DB.listOrders(["ready"])]);
+      qs("#countCalls").textContent = calls.length;
+      qs("#countReady").textContent = ready.length;
+      qs("#calls").innerHTML = calls.map((c) => `<div class="ticket">
+        <div class="row between"><strong>Table ${c.table_no}</strong><span class="muted small">${timeAgo(c.created_at)}</span></div>
+        <p style="margin:0.4rem 0 0.7rem">${escapeHtml(c.reason)}</p>
+        <button class="btn btn-sm btn-block" data-resolve="${c.id}">Done</button></div>`).join("") || empty;
+      qs("#ready").innerHTML = ready.map((o) => `<div class="ticket">
+        <div class="row between"><strong>Table ${o.table_no}</strong><span class="muted small">${timeAgo(o.created_at)}</span></div>
+        <ul>${o.order_items.map((i) => `<li>${i.qty} × ${escapeHtml(i.name)}</li>`).join("")}</ul>
+        <button class="btn btn-primary btn-sm btn-block" data-served="${o.id}">Mark served</button></div>`).join("") || empty;
+    }
+
+    document.addEventListener("click", async (e) => {
+      const r = e.target.closest("[data-resolve]");
+      const s = e.target.closest("[data-served]");
+      if (r) { r.disabled = true; await DB.resolveWaiterRequest(Number(r.dataset.resolve)); render(); }
+      if (s) { s.disabled = true; await DB.updateOrderStatus(s.dataset.served, "served"); render(); }
+    });
+
+    requireStaff(["waiter", "admin"]).then(() => {
+      render();
+      DB.subscribe("orders", render);
+      DB.subscribe("waiter_requests", render);
+      setInterval(render, 30000);
+    });
+  </script>
+</body>
+</html>

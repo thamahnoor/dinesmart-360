@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Staff Login | DineSmart 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><span class="brand-mark">DS</span> DineSmart <span class="light">360</span></a>
+      <nav class="nav"><a href="index.html">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <form class="card auth-card" id="loginForm">
+      <h1>Staff login</h1>
+      <p class="muted small">For kitchen staff, waiters and the admin.</p>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" required autocomplete="current-password">
+      </div>
+      <div class="field" id="roleField">
+        <label for="role">Role (demo mode only)</label>
+        <select id="role">
+          <option value="kitchen">Kitchen staff</option>
+          <option value="waiter">Waiter</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" style="margin-top:1.2rem">Sign in</button>
+      <p class="muted small center" style="margin-top:0.9rem" id="hint"></p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script>
+    showModeBanner();
+    const isDemo = DB.mode === "demo";
+    qs("#roleField").classList.toggle("hidden", !isDemo);
+    qs("#hint").textContent = isDemo
+      ? "Demo mode: any email and password will work."
+      : "Use the staff account the admin created for you.";
+
+    const home = { kitchen: "kitchen.html", waiter: "waiter.html", admin: "admin.html" };
+
+    qs("#loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = qs("#loginForm button[type=submit]");
+      btn.disabled = true;
+      try {
+        await DB.signIn(qs("#email").value.trim(), qs("#password").value, qs("#role").value);
+        const staff = await DB.currentStaff();
+        location.href = getParam("next") || home[staff.role] || "index.html";
+      } catch (err) {
+        toast(err.message, "error");
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

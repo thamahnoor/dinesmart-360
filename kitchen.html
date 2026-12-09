@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Kitchen Display | DineSmart 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><span class="brand-mark">DS</span> Kitchen <span class="light">Display</span></a>
+      <nav class="nav">
+        <span class="muted small" id="staffName"></span>
+        <button class="btn btn-sm" id="signOut">Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    STARTER PAGE - owner: Hala Zainab
+    Working basics: shows live orders in three columns and moves them along.
+    TODO (Hala):
+      - sound / flash when a new order arrives
+      - timer per ticket that turns red when it is late
+      - "cancel order" with a reason
+      - bigger layout for a wall-mounted screen
+  -->
+  <main class="container">
+    <div class="board">
+      <section class="board-col"><h2>New <span class="badge badge-pending" id="countPending">0</span></h2><div id="col-pending"></div></section>
+      <section class="board-col"><h2>Preparing <span class="badge badge-preparing" id="countPreparing">0</span></h2><div id="col-preparing"></div></section>
+      <section class="board-col"><h2>Ready <span class="badge badge-ready" id="countReady">0</span></h2><div id="col-ready"></div></section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/staff.js"></script>
+  <script>
+    const NEXT = { pending: ["preparing", "Start preparing"], preparing: ["ready", "Mark ready"] };
+
+    function ticket(o) {
+      const next = NEXT[o.status];
+      return `<div class="ticket">
+        <div class="row between"><strong>Table ${o.table_no}</strong><span class="muted small">${timeAgo(o.created_at)}</span></div>
+        <ul>${o.order_items.map((i) => `<li>${i.qty} × ${escapeHtml(i.name)}</li>`).join("")}</ul>
+        ${o.note ? `<div class="note">${escapeHtml(o.note)}</div>` : ""}
+        ${next ? `<button class="btn btn-primary btn-sm btn-block" data-id="${o.id}" data-next="${next[0]}">${next[1]}</button>`
+               : `<span class="muted small">Waiting for waiter to serve</span>`}
+      </div>`;
+    }
+
+    async function render() {
+      const orders = await DB.listOrders(["pending", "preparing", "ready"]);
+      ["pending", "preparing", "ready"].forEach((s) => {
+        const list = orders.filter((o) => o.status === s);
+        qs("#col-" + s).innerHTML = list.map(ticket).join("") || `<p class="muted small center" style="margin-top:2rem">Nothing here</p>`;
+        qs("#count" + s[0].toUpperCase() + s.slice(1)).textContent = list.length;
+      });
+    }
+
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-next]");
+      if (!b) return;
+      b.disabled = true;
+      await DB.updateOrderStatus(b.dataset.id, b.dataset.next);
+      render();
+    });
+
+    requireStaff(["kitchen", "admin"]).then(() => {
+      render();
+      DB.subscribe("orders", render);
+      setInterval(render, 30000);
+    });
+  </script>
+</body>
+</html>

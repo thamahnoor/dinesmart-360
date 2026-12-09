@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Admin Dashboard | DineSmart 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><span class="brand-mark">DS</span> Admin <span class="light">Dashboard</span></a>
+      <nav class="nav">
+        <a href="kitchen.html">Kitchen</a>
+        <a href="waiter.html">Waiter</a>
+        <a href="qr.html">QR Codes</a>
+        <span class="muted small" id="staffName"></span>
+        <button class="btn btn-sm" id="signOut">Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    STARTER PAGE - owner: Hala Zainab
+    The layout is ready; the features below are to be built by Hala.
+    Use window.DB (js/db.js) for all database calls and add new
+    functions there (e.g. addMenuItem, updateMenuItem, dailySales).
+  -->
+  <main class="container page">
+    <h1>Admin Dashboard</h1>
+    <p class="muted">Manage the restaurant and see how today is going.</p>
+
+    <div class="grid grid-2" style="margin-top:1.25rem">
+      <div class="todo-box">
+        <h3>🍽️ Menu management</h3>
+        <p class="small">Add, edit and delete dishes, change prices, mark items sold out.</p>
+        <span class="badge">To do: Hala</span>
+      </div>
+      <div class="todo-box">
+        <h3>📈 Daily sales report</h3>
+        <p class="small">Today's revenue, number of orders and best sellers, with a Chart.js graph.</p>
+        <span class="badge">To do: Hala</span>
+      </div>
+      <div class="todo-box">
+        <h3>🪑 Tables</h3>
+        <p class="small">Add or remove tables and seat counts (QR codes update automatically).</p>
+        <span class="badge">To do: Hala</span>
+      </div>
+      <div class="todo-box">
+        <h3>👥 Staff</h3>
+        <p class="small">View staff accounts and their roles (kitchen, waiter, admin).</p>
+        <span class="badge">To do: Hala</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/staff.js"></script>
+  <script>requireStaff(["admin"]);</script>
+</body>
+</html>
