@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>My Orders | DineSmart 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><span class="brand-mark">DS</span> DineSmart <span class="light">360</span></a>
+      <nav class="nav">
+        <span class="table-pill" id="tablePill">Table -</span>
+        <a href="menu.html">Menu</a>
+        <a href="track.html" class="active">My Orders</a>
+        <a href="bill.html">Bill</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="narrow page">
+    <div class="row between wrap" style="margin-bottom:1rem">
+      <div>
+        <h1 style="margin:0">My Orders</h1>
+        <p class="muted small" style="margin:0">This page updates by itself when the kitchen changes your order.</p>
+      </div>
+      <a class="btn" href="menu.html">+ Order more</a>
+    </div>
+
+    <div id="orders"><p class="muted">Loading your orders...</p></div>
+
+    <section class="card" style="margin-top:1.25rem">
+      <h2>Need help?</h2>
+      <p class="muted small">Tap a button and a waiter will come to your table.</p>
+      <div class="help-actions">
+        <button class="btn" data-call="Needs assistance">🛎️ Call waiter</button>
+        <button class="btn" data-call="Needs water">💧 Water please</button>
+        <button class="btn" data-call="Needs cutlery / tissues">🍴 Cutlery / tissues</button>
+        <a class="btn btn-primary" href="bill.html">🧾 View &amp; split bill</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/track.js"></script>
+</body>
+</html>
