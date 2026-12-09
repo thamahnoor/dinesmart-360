@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Menu | DineSmart 360</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><span class="brand-mark">DS</span> DineSmart <span class="light">360</span></a>
+      <nav class="nav">
+        <span class="table-pill" id="tablePill">Table -</span>
+        <a href="menu.html" class="active" id="navMenu">Menu</a>
+        <a href="track.html" id="navTrack">My Orders</a>
+        <a href="bill.html" id="navBill">Bill</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container menu-layout">
+    <section>
+      <div class="menu-top">
+        <div>
+          <h1 style="margin-bottom:0.1rem">Our Menu</h1>
+          <p class="muted small" style="margin:0">Add what you like to your cart and place the order.</p>
+        </div>
+        <input type="search" id="search" placeholder="Search dishes..." style="margin-left:auto" aria-label="Search dishes">
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="menu"><p class="muted">Loading menu...</p></div>
+    </section>
+
+    <aside class="card cart-panel" id="cartPanel">
+      <div class="row between">
+        <h2 style="margin:0">Your Cart</h2>
+        <button class="btn btn-ghost btn-sm" id="closeCart" aria-label="Close cart">Close</button>
+      </div>
+      <p class="muted small" id="cartTable" style="margin:0.2rem 0 0.8rem"></p>
+      <ul class="cart-list" id="cartList"></ul>
+      <div id="cartFooter">
+        <div class="field">
+          <label for="note">Note for the kitchen (optional)</label>
+          <textarea id="note" placeholder="e.g. less spicy, no onions"></textarea>
+        </div>
+        <div class="totals" style="margin-top:1rem">
+          <div class="row"><span>Subtotal</span><span id="subtotal">-</span></div>
+          <div class="row"><span>Service tax</span><span id="tax">-</span></div>
+          <div class="row grand"><span>Total</span><span id="total">-</span></div>
+          <p class="muted small" style="margin-top:0.4rem" id="eta"></p>
+        </div>
+        <button class="btn btn-accent btn-block" id="placeOrder" style="margin-top:0.8rem">Place order</button>
+      </div>
+    </aside>
+  </main>
+
+  <button class="mobile-cart-bar" id="mobileCartBar">
+    <span id="mobileCount">0 items</span>
+    <span>View cart · <span id="mobileTotal">Rs. 0</span></span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
