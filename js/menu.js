@@ -32,6 +32,10 @@
     return;
   }
 
+  // past orders teach the recommender which dishes go together
+  let pairs = {};
+  DB.listOrders().then((orders) => { pairs = Recommend.learn(orders.slice(-200)); renderCart(); }).catch(() => {});
+
   // ---------- render category chips ----------
   function renderChips() {
     const chips = [{ id: "all", name: "All" }, ...categories];
@@ -110,12 +114,24 @@
         </li>`).join("");
       qs("#cartFooter").classList.remove("hidden");
     }
+    renderSuggestions(t.lines);
     qs("#subtotal").textContent = money(t.subtotal);
     qs("#tax").textContent = money(t.tax);
     qs("#total").textContent = money(t.total);
     qs("#eta").textContent = t.eta ? `Estimated preparation time: about ${t.eta} minutes` : "";
     qs("#mobileCount").textContent = t.count + (t.count === 1 ? " item" : " items");
     qs("#mobileTotal").textContent = money(t.total);
+  }
+
+  function renderSuggestions(lines) {
+    const picks = Recommend.forCart(lines, menu, categories, pairs);
+    qs("#suggestions").innerHTML = picks.length ? `<div class="suggest-box">
+      <div class="suggest-title">✨ You might also like</div>
+      ${picks.map((p) => `<div class="suggest-line">
+        <span class="suggest-icon">${p.item.icon || "🍽️"}</span>
+        <div class="suggest-text"><div class="name">${escapeHtml(p.item.name)}</div><div class="muted small">${escapeHtml(p.reason)} · ${money(p.item.price)}</div></div>
+        <button class="btn btn-sm" data-add="${p.item.id}" aria-label="Add ${escapeHtml(p.item.name)}">+ Add</button>
+      </div>`).join("")}</div>` : "";
   }
 
   document.addEventListener("click", (e) => {

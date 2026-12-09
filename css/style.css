@@ -394,6 +394,12 @@ textarea { resize: vertical; min-height: 70px; }
   border-bottom: 1px solid var(--border);
 }
 .cart-line .name { font-weight: 600; font-size: 0.92rem; }
+.suggest-box { background: var(--primary-soft); border-radius: var(--radius-sm); padding: 0.7rem 0.8rem; margin-bottom: 1rem; }
+.suggest-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.35rem; color: var(--primary); }
+.suggest-line { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0; }
+.suggest-icon { font-size: 1.4rem; width: 1.8rem; text-align: center; }
+.suggest-text { flex: 1; min-width: 0; }
+.suggest-text .name { font-weight: 600; font-size: 0.88rem; }
 .totals { font-size: 0.92rem; }
 .totals .row { justify-content: space-between; padding: 0.2rem 0; }
 .totals .grand { font-weight: 700; font-size: 1.05rem; border-top: 1px solid var(--border); margin-top: 0.4rem; padding-top: 0.6rem; }
