@@ -25,35 +25,42 @@
   </header>
 
   <!--
-    STARTER PAGE - owner: Hala Zainab
-    The layout is ready; the features below are to be built by Hala.
-    Use window.DB (js/db.js) for all database calls and add new
-    functions there (e.g. addMenuItem, updateMenuItem, dailySales).
+    Admin dashboard: menu, sales report, tables, staff and customer feedback.
+    All logic is in js/admin.js.
   -->
   <main class="container page">
     <h1>Admin Dashboard</h1>
     <p class="muted">Manage the restaurant and see how today is going.</p>
 
-    <div class="grid grid-2" style="margin-top:1.25rem">
-      <div class="todo-box">
-        <h3><span class="icon">restaurant_menu</span> Menu management</h3>
-        <p class="small">Add, edit and delete dishes, change prices, mark items sold out.</p>
-        <span class="badge">To do: Hala</span>
+    <nav class="admin-nav no-print">
+      <a href="#menu"><span class="icon">restaurant_menu</span> Menu</a>
+    </nav>
+
+    <section class="card admin-section" id="menu">
+      <div class="row between wrap">
+        <h2><span class="icon">restaurant_menu</span> Menu management</h2>
+        <span class="muted small" id="menuCount"></span>
       </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th></th><th>Dish</th><th>Category</th><th class="num">Price</th><th class="num">Prep</th><th>Status</th></tr></thead>
+          <tbody id="menuRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid grid-2" style="margin-top:1.25rem">
       <div class="todo-box">
         <h3><span class="icon">monitoring</span> Daily sales report</h3>
         <p class="small">Today's revenue, number of orders and best sellers, with a Chart.js graph.</p>
-        <span class="badge">To do: Hala</span>
       </div>
       <div class="todo-box">
         <h3><span class="icon">table_restaurant</span> Tables</h3>
         <p class="small">Add or remove tables and seat counts (QR codes update automatically).</p>
-        <span class="badge">To do: Hala</span>
       </div>
       <div class="todo-box">
         <h3><span class="icon">group</span> Staff</h3>
         <p class="small">View staff accounts and their roles (kitchen, waiter, admin).</p>
-        <span class="badge">To do: Hala</span>
       </div>
     </div>
   </main>
@@ -64,6 +71,6 @@
   <script src="js/db.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/staff.js"></script>
-  <script>requireStaff(["admin"]);</script>
+  <script src="js/admin.js"></script>
 </body>
 </html>
