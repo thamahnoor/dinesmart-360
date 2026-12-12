@@ -26,7 +26,6 @@
     STARTER PAGE - owner: Hala Zainab
     Working basics: shows live orders in three columns and moves them along.
     TODO (Hala):
-      - timer per ticket that turns red when it is late
       - "cancel order" with a reason
       - bigger layout for a wall-mounted screen
   -->
@@ -50,10 +49,15 @@
 
     const NEXT = { pending: ["preparing", "Start preparing"], preparing: ["ready", "Mark ready"] };
 
+    const LATE_MINUTES = 20;
+    const minutesSince = (iso) => Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+
     function ticket(o) {
       const next = NEXT[o.status];
-      return `<div class="ticket">
-        <div class="row between"><strong>Table ${o.table_no}</strong><span class="muted small">${timeAgo(o.created_at)}</span></div>
+      const mins = minutesSince(o.created_at);
+      const late = o.status !== "ready" && mins >= LATE_MINUTES;
+      return `<div class="ticket${late ? " late" : ""}">
+        <div class="row between"><strong>Table ${o.table_no}</strong><span class="timer small" title="Time since the order was placed"><span class="icon">timer</span> ${mins} min</span></div>
         <ul>${o.order_items.map((i) => `<li>${i.qty} × ${escapeHtml(i.name)}</li>`).join("")}</ul>
         ${o.note ? `<div class="note">${escapeHtml(o.note)}</div>` : ""}
         ${next ? `<button class="btn btn-primary btn-sm btn-block" data-id="${o.id}" data-next="${next[0]}">${next[1]}</button>`
