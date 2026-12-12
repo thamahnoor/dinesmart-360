@@ -27,12 +27,12 @@
     Working basics: lists table calls and ready orders, and lets the waiter clear them.
     TODO (Hala):
       - filter by section / assigned tables
-      - mark bill as paid (bills table)
   -->
   <main class="container">
-    <div class="board" style="grid-template-columns:repeat(2,1fr)">
+    <div class="board">
       <section class="board-col"><h2>Table calls <span class="badge badge-pending" id="countCalls">0</span></h2><div id="calls"></div></section>
       <section class="board-col"><h2>Ready to serve <span class="badge badge-ready" id="countReady">0</span></h2><div id="ready"></div></section>
+      <section class="board-col"><h2>Bill requests <span class="badge badge-preparing" id="countBills">0</span></h2><div id="bills"></div></section>
     </div>
   </main>
 
@@ -49,7 +49,7 @@
     const empty = `<p class="muted small center" style="margin-top:2rem">All clear</p>`;
 
     async function render() {
-      const [calls, ready] = await Promise.all([DB.listWaiterRequests(), DB.listOrders(["ready"])]);
+      const [calls, ready, bills] = await Promise.all([DB.listWaiterRequests(), DB.listOrders(["ready"]), DB.listBills()]);
       if (lastCalls !== null && calls.length > lastCalls) sound.play();
       lastCalls = calls.length;
       qs("#countCalls").textContent = calls.length;
@@ -62,6 +62,14 @@
         <div class="row between"><strong>Table ${o.table_no}</strong><span class="muted small">${timeAgo(o.created_at)}</span></div>
         <ul>${o.order_items.map((i) => `<li>${i.qty} × ${escapeHtml(i.name)}</li>`).join("")}</ul>
         <button class="btn btn-primary btn-sm btn-block" data-served="${o.id}">Mark served</button></div>`).join("") || empty;
+      qs("#countBills").textContent = bills.length;
+      qs("#bills").innerHTML = bills.map((b) => `<div class="ticket">
+        <div class="row between"><strong>Table ${b.table_no}</strong><span class="muted small">${timeAgo(b.created_at)}</span></div>
+        <div class="row between" style="margin:0.4rem 0 0.7rem">
+          <span class="price">${money(b.total)}</span>
+          <span class="muted small">${b.split_count > 1 ? `Split ${b.split_count} ways: ${money(Math.ceil(b.total / b.split_count))} each` : "One payment"}</span>
+        </div>
+        <button class="btn btn-accent btn-sm btn-block" data-paid="${b.id}"><span class="icon">payments</span> Paid</button></div>`).join("") || empty;
     }
 
     document.addEventListener("click", async (e) => {
@@ -69,12 +77,15 @@
       const s = e.target.closest("[data-served]");
       if (r) { r.disabled = true; await DB.resolveWaiterRequest(Number(r.dataset.resolve)); render(); }
       if (s) { s.disabled = true; await DB.updateOrderStatus(s.dataset.served, "served"); render(); }
+      const p = e.target.closest("[data-paid]");
+      if (p) { p.disabled = true; await DB.markBillPaid(Number(p.dataset.paid)); toast("Bill marked as paid"); render(); }
     });
 
     requireStaff(["waiter", "admin"]).then(() => {
       render();
       DB.subscribe("orders", render);
       DB.subscribe("waiter_requests", render);
+      DB.subscribe("bills", render);
       setInterval(render, 30000);
     });
   </script>

@@ -60,6 +60,11 @@
           table_no: tableNo, order_ids: orderIds, split_count: splitCount, total
         })),
 
+      // staff only (RLS): unpaid bills, oldest first
+      listBills: () => run(sb.from("bills").select("*").eq("paid", false).order("created_at")),
+
+      markBillPaid: (id) => run(sb.from("bills").update({ paid: true }).eq("id", id)),
+
       submitFeedback: (orderId, tableNo, rating, comment) =>
         run(sb.from("feedback").insert({ order_id: orderId, table_no: tableNo, rating, comment: comment || null })),
 
@@ -190,6 +195,14 @@
         const db = load();
         db.bills.push({ id: db.nextId++, table_no: tableNo, order_ids: orderIds, split_count: splitCount, total, paid: false, created_at: new Date().toISOString() });
         save(db, "bills");
+      },
+
+      listBills: async () => load().bills.filter((b) => !b.paid),
+
+      async markBillPaid(id) {
+        const db = load();
+        const b = db.bills.find((x) => x.id === id);
+        if (b) { b.paid = true; save(db, "bills"); }
       },
 
       async submitFeedback(orderId, tableNo, rating, comment) {

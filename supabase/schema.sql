@@ -177,6 +177,8 @@ create policy "admin manage profiles" on profiles for all using (is_admin()) wit
 
 -- ---------- Realtime (live kitchen screen and order tracking) ----------
 alter publication supabase_realtime add table orders, waiter_requests, menu_items;
+-- waiter dashboard: live bill requests
+alter publication supabase_realtime add table bills;
 
 -- ---------- Seed data ----------
 insert into categories (id, name, sort) values
