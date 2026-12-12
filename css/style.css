@@ -597,6 +597,10 @@ textarea { resize: vertical; min-height: 70px; }
 .stat { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.9rem 1rem; }
 .stat strong { display: block; font-size: 1.6rem; font-weight: 500; color: var(--primary-dark); margin-top: 0.2rem; }
 
+.sales-detail { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.25rem; }
+.sales-detail h3 { color: var(--accent); font-size: 0.95rem; }
+.chart-box { position: relative; height: 280px; }
+
 .todo-box {
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);

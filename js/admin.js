@@ -129,6 +129,58 @@ async function renderSales() {
   qs("#statRevenue").textContent = money(revenue);
   qs("#statOrders").textContent = orders.length;
   qs("#statAverage").textContent = orders.length ? money(revenue / orders.length) : money(0);
+  drawHourChart(orders);
+}
+
+// Bar chart of revenue per hour. Opening hours are shown as 10:00-23:00,
+// widened if an order came in outside them.
+let hourChart = null;
+
+function drawHourChart(orders) {
+  if (!window.Chart) return; // CDN not reachable (offline)
+  const byHour = Array(24).fill(0);
+  orders.forEach((o) => { byHour[new Date(o.created_at).getHours()] += Number(o.total); });
+  const used = byHour.map((v, h) => (v ? h : null)).filter((h) => h !== null);
+  const first = Math.min(10, ...used);
+  const last = Math.max(23, ...used);
+  const hours = [];
+  for (let h = first; h <= last; h++) hours.push(h);
+
+  const css = getComputedStyle(document.documentElement);
+  const color = (name) => css.getPropertyValue(name).trim();
+
+  if (hourChart) hourChart.destroy();
+  hourChart = new Chart(qs("#hourChart"), {
+    type: "bar",
+    data: {
+      labels: hours.map((h) => String(h).padStart(2, "0") + ":00"),
+      datasets: [{
+        label: "Revenue",
+        data: hours.map((h) => Math.round(byHour[h])),
+        backgroundColor: color("--primary"),
+        hoverBackgroundColor: color("--primary-dark"),
+        borderRadius: 3,
+        maxBarThickness: 36
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (ctx) => money(ctx.parsed.y) } }
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: color("--muted") } },
+        y: {
+          beginAtZero: true,
+          grid: { color: color("--border") },
+          ticks: { color: color("--muted"), callback: (v) => money(v) }
+        }
+      }
+    }
+  });
 }
 
 qs("#salesDate").value = dateValue(new Date());

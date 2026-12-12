@@ -50,6 +50,12 @@
         <div class="stat"><span class="muted small">Orders</span><strong id="statOrders">-</strong></div>
         <div class="stat"><span class="muted small">Average order</span><strong id="statAverage">-</strong></div>
       </div>
+      <div class="sales-detail">
+        <div>
+          <h3>Revenue per hour</h3>
+          <div class="chart-box"><canvas id="hourChart" aria-label="Revenue per hour"></canvas></div>
+        </div>
+      </div>
     </section>
 
     <section class="card admin-section" id="menu">
@@ -102,6 +108,7 @@
   <script src="js/db.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/staff.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>
