@@ -175,6 +175,18 @@ create policy "staff read feedback" on feedback for select using (is_staff());
 create policy "read own profile" on profiles for select using (id = auth.uid() or is_admin());
 create policy "admin manage profiles" on profiles for all using (is_admin()) with check (is_admin());
 
+-- ---------- Table access for the website ----------
+-- Newer Supabase projects do not give the website roles access to new
+-- tables automatically. These grants open the door; the RLS policies
+-- above still decide which rows each person can see or change.
+grant usage on schema public to anon, authenticated;
+grant select on categories, menu_items, restaurant_tables, orders, order_items to anon, authenticated;
+grant insert on waiter_requests, bills, feedback to anon, authenticated;
+grant select, update on orders, waiter_requests, bills to authenticated;
+grant select on feedback to authenticated;
+grant select, insert, update, delete on categories, menu_items, restaurant_tables, profiles to authenticated;
+grant usage on all sequences in schema public to anon, authenticated;
+
 -- ---------- Realtime (live kitchen screen and order tracking) ----------
 alter publication supabase_realtime add table orders, waiter_requests, menu_items;
 -- waiter dashboard: live bill requests; admin dashboard: live ratings
