@@ -26,7 +26,6 @@
     STARTER PAGE - owner: Hala Zainab
     Working basics: shows live orders in three columns and moves them along.
     TODO (Hala):
-      - "cancel order" with a reason
       - bigger layout for a wall-mounted screen
   -->
   <main class="container">
@@ -62,6 +61,7 @@
         ${o.note ? `<div class="note">${escapeHtml(o.note)}</div>` : ""}
         ${next ? `<button class="btn btn-primary btn-sm btn-block" data-id="${o.id}" data-next="${next[0]}">${next[1]}</button>`
                : `<span class="muted small">Waiting for waiter to serve</span>`}
+        ${next ? `<button class="btn btn-ghost btn-sm btn-block cancel-btn" data-cancel="${o.id}" data-table="${o.table_no}"><span class="icon">close</span> Cancel order</button>` : ""}
       </div>`;
     }
 
@@ -78,6 +78,15 @@
     }
 
     document.addEventListener("click", async (e) => {
+      const c = e.target.closest("[data-cancel]");
+      if (c) {
+        if (!confirm(`Cancel the order for table ${c.dataset.table}? The customer will see it as cancelled.`)) return;
+        c.disabled = true;
+        await DB.updateOrderStatus(c.dataset.cancel, "cancelled");
+        toast("Order cancelled");
+        render();
+        return;
+      }
       const b = e.target.closest("[data-next]");
       if (!b) return;
       b.disabled = true;
