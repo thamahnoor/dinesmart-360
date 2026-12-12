@@ -262,12 +262,50 @@ async function renderStaff() {
   }
 }
 
+// ---------- Customer feedback ----------
+const starsText = (n) => "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+
+async function renderFeedback() {
+  let list;
+  try { list = await DB.listFeedback(); }
+  catch (err) { qs("#ratingSummary").innerHTML = `<p class="muted">${escapeHtml(err.message)}</p>`; return; }
+
+  if (!list.length) {
+    qs("#ratingSummary").innerHTML = `<p class="muted">No ratings yet. Customers can rate an order on the tracking page once it is served.</p>`;
+    qs("#feedbackList").innerHTML = "";
+    return;
+  }
+  const avg = list.reduce((sum, f) => sum + f.rating, 0) / list.length;
+  const counts = [5, 4, 3, 2, 1].map((n) => [n, list.filter((f) => f.rating === n).length]);
+  qs("#ratingSummary").innerHTML = `
+    <div class="rating-big">
+      <strong>${avg.toFixed(1)}</strong><span class="muted">out of 5</span>
+      <div class="rating-stars" aria-hidden="true">${starsText(Math.round(avg))}</div>
+      <span class="muted small">${list.length} rating${list.length > 1 ? "s" : ""}</span>
+    </div>
+    <div class="rating-bars">${counts.map(([n, c]) => `<div class="rating-bar">
+        <span class="small">${n} ★</span>
+        <div class="bar"><span style="width:${(c / list.length) * 100}%"></span></div>
+        <span class="small muted">${c}</span>
+      </div>`).join("")}</div>`;
+
+  qs("#feedbackList").innerHTML = list.slice(0, 10).map((f) => `<li>
+      <div class="row between wrap">
+        <span class="rating-stars" aria-label="${f.rating} out of 5">${starsText(f.rating)}</span>
+        <span class="muted small">Table ${f.table_no} · ${timeAgo(f.created_at)}</span>
+      </div>
+      ${f.comment ? `<p>${escapeHtml(f.comment)}</p>` : `<p class="muted small">No comment</p>`}
+    </li>`).join("");
+}
+
 requireStaff(["admin"]).then(() => {
   renderSales();
   renderMenu();
   renderTables();
   renderStaff();
+  renderFeedback();
   DB.subscribe("orders", renderSales);
   DB.subscribe("menu_items", renderMenu);
   DB.subscribe("restaurant_tables", renderTables);
+  DB.subscribe("feedback", renderFeedback);
 });
