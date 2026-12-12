@@ -201,9 +201,57 @@ function drawHourChart(orders) {
 qs("#salesDate").value = dateValue(new Date());
 qs("#salesDate").addEventListener("change", renderSales);
 
+// ---------- Tables ----------
+let tables = [];
+
+async function renderTables() {
+  tables = (await DB.getTables()).slice().sort((a, b) => a.table_no - b.table_no);
+  qs("#tableRows").innerHTML = tables.map((t) => `<tr>
+      <td><strong>Table ${t.table_no}</strong></td>
+      <td class="num">${t.seats}</td>
+      <td class="actions"><button class="btn btn-sm btn-danger" data-del-table="${t.id}" title="Delete table"><span class="icon">delete</span></button></td>
+    </tr>`).join("") || `<tr><td colspan="3" class="empty">No tables yet</td></tr>`;
+  const next = Math.max(0, ...tables.map((t) => t.table_no)) + 1;
+  qs("#tNo").placeholder = String(next);
+}
+
+qs("#tableForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const tableNo = Number(qs("#tNo").value || qs("#tNo").placeholder);
+  const seats = Number(qs("#tSeats").value);
+  if (!Number.isInteger(tableNo) || tableNo < 1) return toast("Enter a valid table number", "error");
+  if (!Number.isInteger(seats) || seats < 1) return toast("Seats must be at least 1", "error");
+  try {
+    await DB.addTable(tableNo, seats);
+    toast(`Table ${tableNo} added`);
+    qs("#tNo").value = "";
+    renderTables();
+  } catch (err) {
+    toast(err.message, "error");
+  }
+});
+
+qs("#tableRows").addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-del-table]");
+  if (!btn) return;
+  const t = tables.find((x) => x.id === Number(btn.dataset.delTable));
+  if (!t || !confirm(`Delete table ${t.table_no}? Its QR code will stop working.`)) return;
+  btn.disabled = true;
+  try {
+    await DB.deleteTable(t.id);
+    toast(`Table ${t.table_no} deleted`);
+    renderTables();
+  } catch (err) {
+    toast(err.message, "error");
+    btn.disabled = false;
+  }
+});
+
 requireStaff(["admin"]).then(() => {
   renderSales();
   renderMenu();
+  renderTables();
   DB.subscribe("orders", renderSales);
   DB.subscribe("menu_items", renderMenu);
+  DB.subscribe("restaurant_tables", renderTables);
 });

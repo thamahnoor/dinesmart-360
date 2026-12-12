@@ -33,6 +33,11 @@
       updateMenuItem: (id, changes) => run(sb.from("menu_items").update(changes).eq("id", id)),
       deleteMenuItem: (id) => run(sb.from("menu_items").delete().eq("id", id)),
 
+      // ----- admin: tables (RLS: admins only) -----
+      addTable: (tableNo, seats) => run(sb.from("restaurant_tables").insert({ table_no: tableNo, seats })),
+      // fails (foreign key) if the table already has orders, calls or bills
+      deleteTable: (id) => run(sb.from("restaurant_tables").delete().eq("id", id)),
+
       // Prices and total are calculated inside the database (place_order
       // function) so a customer cannot change the price from the browser.
       placeOrder: (tableNo, items, note) =>
@@ -176,6 +181,27 @@
         const db = load();
         db.menu_items = db.menu_items.filter((x) => x.id !== id);
         save(db, "menu_items");
+      },
+
+      // ----- admin: tables -----
+      async addTable(tableNo, seats) {
+        const db = load();
+        if (db.restaurant_tables.some((t) => t.table_no === tableNo)) throw new Error(`Table ${tableNo} already exists`);
+        const id = Math.max(0, ...db.restaurant_tables.map((t) => t.id)) + 1;
+        db.restaurant_tables.push({ id, table_no: tableNo, seats });
+        db.restaurant_tables.sort((a, b) => a.table_no - b.table_no);
+        save(db, "restaurant_tables");
+      },
+
+      // same rule as the foreign keys in Supabase
+      async deleteTable(id) {
+        const db = load();
+        const t = db.restaurant_tables.find((x) => x.id === id);
+        if (!t) return;
+        const used = [db.orders, db.waiter_requests, db.bills].some((list) => list.some((r) => r.table_no === t.table_no));
+        if (used) throw new Error(`Table ${t.table_no} has orders, so it cannot be deleted`);
+        db.restaurant_tables = db.restaurant_tables.filter((x) => x.id !== id);
+        save(db, "restaurant_tables");
       },
 
       async placeOrder(tableNo, items, note) {

@@ -35,6 +35,7 @@
     <nav class="admin-nav no-print">
       <a href="#sales"><span class="icon">monitoring</span> Sales</a>
       <a href="#menu"><span class="icon">restaurant_menu</span> Menu</a>
+      <a href="#tables"><span class="icon">table_restaurant</span> Tables</a>
     </nav>
 
     <section class="card admin-section" id="sales">
@@ -94,11 +95,20 @@
       </div>
     </section>
 
-    <div class="grid grid-2" style="margin-top:1.25rem">
-      <div class="todo-box">
-        <h3><span class="icon">table_restaurant</span> Tables</h3>
-        <p class="small">Add or remove tables and seat counts (QR codes update automatically).</p>
-      </div>
+    <div class="grid grid-2 admin-pair">
+      <section class="card admin-section" id="tables">
+        <h2><span class="icon">table_restaurant</span> Tables</h2>
+        <p class="muted small">The <a href="qr.html">QR codes page</a> updates by itself. A table that already has orders cannot be deleted.</p>
+        <form id="tableForm" class="row wrap inline-form">
+          <div class="field"><label for="tNo">Table no.</label><input id="tNo" type="number" min="1" step="1" required></div>
+          <div class="field"><label for="tSeats">Seats</label><input id="tSeats" type="number" min="1" max="30" step="1" value="4" required></div>
+          <button class="btn btn-primary" type="submit"><span class="icon">add</span> Add table</button>
+        </form>
+        <table class="data-table">
+          <thead><tr><th>Table</th><th class="num">Seats</th><th></th></tr></thead>
+          <tbody id="tableRows"></tbody>
+        </table>
+      </section>
       <div class="todo-box">
         <h3><span class="icon">group</span> Staff</h3>
         <p class="small">View staff accounts and their roles (kitchen, waiter, admin).</p>

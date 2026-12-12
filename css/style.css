@@ -608,6 +608,12 @@ textarea { resize: vertical; min-height: 70px; }
 .top-list .name { font-weight: 500; }
 @media (max-width: 900px) { .sales-detail { grid-template-columns: 1fr; } }
 
+.admin-pair { align-items: start; }
+.admin-pair .admin-section { margin-top: 1.25rem; }
+.inline-form { align-items: flex-end; margin: 0.75rem 0 0.5rem; }
+.inline-form .field { flex: 1 1 110px; margin: 0; }
+.inline-form .field + .field { margin-top: 0; }
+
 .todo-box {
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
