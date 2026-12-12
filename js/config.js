@@ -8,8 +8,8 @@
 // service_role key here.
 
 window.APP_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://yzdmzavylilcizfrpyjk.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_KJzMU75uyVZhaIgsJoUBPw_lSKA7vvX",
   RESTAURANT_NAME: "DineSmart 360",
   CURRENCY: "Rs.",
   TAX_RATE: 0.05 // 5% service tax added to bills
