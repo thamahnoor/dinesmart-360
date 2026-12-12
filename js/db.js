@@ -51,6 +51,13 @@
 
       updateOrderStatus: (id, status) => run(sb.from("orders").update({ status }).eq("id", id)),
 
+      // sales report: orders (not cancelled) placed between two ISO times
+      ordersBetween: (fromISO, toISO) =>
+        run(sb.from("orders").select("*, order_items(*)")
+          .neq("status", "cancelled")
+          .gte("created_at", fromISO).lt("created_at", toISO)
+          .order("created_at")),
+
       callWaiter: (tableNo, reason) =>
         run(sb.from("waiter_requests").insert({ table_no: tableNo, reason })),
 
@@ -197,6 +204,17 @@
         const db = load();
         const s = statuses || ORDER_STATUSES;
         return db.orders.filter((o) => s.includes(o.status)).map((o) => withItems(db, o));
+      },
+
+      async ordersBetween(fromISO, toISO) {
+        const db = load();
+        const from = new Date(fromISO).getTime();
+        const to = new Date(toISO).getTime();
+        return db.orders
+          .filter((o) => o.status !== "cancelled")
+          .filter((o) => { const t = new Date(o.created_at).getTime(); return t >= from && t < to; })
+          .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+          .map((o) => withItems(db, o));
       },
 
       async updateOrderStatus(id, status) {
