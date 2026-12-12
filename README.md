@@ -50,19 +50,22 @@ and everyone can watch the food go from the kitchen to the table.
     <td align="center" width="50%">
       <h3>Mahnoor Fatima</h3>
       <code>01-172262-016</code>
-      <p>🛒 Customer side · 👩‍🍳 Staff side</p>
-      <sub>Digital menu · QR ordering · Shopping cart · Order tracking · Split bill · Smart extras · Kitchen display · Waiter dashboard · Admin dashboard · Menu management · Sales reports</sub>
+      <p>🛒 Customer side</p>
+      <sub>Digital menu · QR ordering · Shopping cart · Order tracking · Split bill · Smart extras</sub>
     </td>
     <td align="center" width="50%">
       <h3>Hala Zainab</h3>
       <code>01-172262-011</code>
-      <p>Team member</p>
+      <p>👩‍🍳 Staff side</p>
+      <sub>Kitchen display · Waiter dashboard · Admin dashboard · Menu management · Sales reports</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center"><sub>🤝 Together: database, authentication, testing, documentation and deployment</sub></td>
   </tr>
 </table>
+
+> **Note:** Hala's laptop stopped working, so the staff-side pages (kitchen, waiter and admin) were committed and pushed from Mahnoor's GitHub account. They are Hala's part of the project.
 
 ---
 
@@ -160,9 +163,9 @@ sequenceDiagram
 | `bill.html` | customer | ✅ | Mahnoor |
 | `qr.html` | admin | ✅ | Mahnoor |
 | `login.html` | staff | ✅ | shared |
-| `kitchen.html` | kitchen | ✅ | Mahnoor |
-| `waiter.html` | waiter | ✅ | Mahnoor |
-| `admin.html` | admin | ✅ | Mahnoor |
+| `kitchen.html` | kitchen | ✅ | Hala |
+| `waiter.html` | waiter | ✅ | Hala |
+| `admin.html` | admin | ✅ | Hala |
 
 ---
 
