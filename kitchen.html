@@ -15,6 +15,7 @@
     <div class="container">
       <a href="index.html" class="brand"><span class="brand-mark">DS</span> Kitchen <span class="light">Display</span></a>
       <nav class="nav">
+        <button class="btn btn-sm" id="soundBtn"></button>
         <span class="muted small" id="staffName"></span>
         <button class="btn btn-sm" id="signOut">Sign out</button>
       </nav>
@@ -25,7 +26,6 @@
     STARTER PAGE - owner: Hala Zainab
     Working basics: shows live orders in three columns and moves them along.
     TODO (Hala):
-      - sound / flash when a new order arrives
       - timer per ticket that turns red when it is late
       - "cancel order" with a reason
       - bigger layout for a wall-mounted screen
@@ -45,6 +45,9 @@
   <script src="js/utils.js"></script>
   <script src="js/staff.js"></script>
   <script>
+    const sound = createAlertSound(qs("#soundBtn"));
+    let lastPending = null; // number of new orders at the last refresh
+
     const NEXT = { pending: ["preparing", "Start preparing"], preparing: ["ready", "Mark ready"] };
 
     function ticket(o) {
@@ -65,6 +68,9 @@
         qs("#col-" + s).innerHTML = list.map(ticket).join("") || `<p class="muted small center" style="margin-top:2rem">Nothing here</p>`;
         qs("#count" + s[0].toUpperCase() + s.slice(1)).textContent = list.length;
       });
+      const pending = orders.filter((o) => o.status === "pending").length;
+      if (lastPending !== null && pending > lastPending) sound.play();
+      lastPending = pending;
     }
 
     document.addEventListener("click", async (e) => {

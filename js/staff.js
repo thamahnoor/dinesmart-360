@@ -22,3 +22,41 @@ async function requireStaff(allowedRoles) {
   if (out) out.onclick = async () => { await DB.signOut(); location.href = "login.html"; };
   return staff;
 }
+
+// Short two-tone beep for new orders and table calls.
+// Browsers block audio until the user clicks something, so the page
+// shows a button that switches the sound on (and off again).
+function createAlertSound(button) {
+  let ctx = null;
+
+  function update() {
+    button.innerHTML = ctx
+      ? '<span class="icon">notifications_active</span> Sound on'
+      : '<span class="icon">notifications_off</span> Enable sound';
+    button.classList.toggle("btn-primary", Boolean(ctx));
+  }
+
+  function play() {
+    if (!ctx) return;
+    const start = ctx.currentTime;
+    [[0, 880], [0.18, 1175]].forEach(([delay, freq]) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, start + delay);
+      gain.gain.exponentialRampToValueAtTime(0.3, start + delay + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + delay + 0.15);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(start + delay);
+      osc.stop(start + delay + 0.16);
+    });
+  }
+
+  button.addEventListener("click", () => {
+    if (ctx) { ctx.close(); ctx = null; }
+    else { ctx = new (window.AudioContext || window.webkitAudioContext)(); play(); }
+    update();
+  });
+  update();
+  return { play };
+}
