@@ -36,6 +36,7 @@
       <a href="#sales"><span class="icon">monitoring</span> Sales</a>
       <a href="#menu"><span class="icon">restaurant_menu</span> Menu</a>
       <a href="#tables"><span class="icon">table_restaurant</span> Tables</a>
+      <a href="#staff"><span class="icon">group</span> Staff</a>
     </nav>
 
     <section class="card admin-section" id="sales">
@@ -109,10 +110,14 @@
           <tbody id="tableRows"></tbody>
         </table>
       </section>
-      <div class="todo-box">
-        <h3><span class="icon">group</span> Staff</h3>
-        <p class="small">View staff accounts and their roles (kitchen, waiter, admin).</p>
-      </div>
+      <section class="card admin-section" id="staff">
+        <h2><span class="icon">group</span> Staff</h2>
+        <p class="muted small">Staff accounts are created in the Supabase dashboard (Authentication &rarr; Users), then given a role in the <code>profiles</code> table.</p>
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Role</th></tr></thead>
+          <tbody id="staffRows"></tbody>
+        </table>
+      </section>
     </div>
   </main>
 

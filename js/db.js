@@ -38,6 +38,9 @@
       // fails (foreign key) if the table already has orders, calls or bills
       deleteTable: (id) => run(sb.from("restaurant_tables").delete().eq("id", id)),
 
+      // ----- admin: staff accounts (profiles table, admins can read all) -----
+      listStaff: () => run(sb.from("profiles").select("*").order("role").order("full_name")),
+
       // Prices and total are calculated inside the database (place_order
       // function) so a customer cannot change the price from the browser.
       placeOrder: (tableNo, items, note) =>
@@ -291,6 +294,19 @@
       subscribe(table, callback) {
         (listeners[table] = listeners[table] || []).push(callback);
         return () => { listeners[table] = listeners[table].filter((c) => c !== callback); };
+      },
+
+      // There is no profiles table in demo mode, so show the signed-in
+      // demo user plus one example account for each role.
+      async listStaff() {
+        const me = await this.currentStaff();
+        const list = [
+          { full_name: "Demo Admin", role: "admin" },
+          { full_name: "Demo Kitchen", role: "kitchen" },
+          { full_name: "Demo Waiter", role: "waiter" }
+        ];
+        if (me) list.unshift({ ...me, you: true });
+        return list;
       },
 
       // In demo mode any email/password is accepted; the role is picked on the login page.

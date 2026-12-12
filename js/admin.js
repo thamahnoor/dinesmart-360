@@ -247,10 +247,26 @@ qs("#tableRows").addEventListener("click", async (e) => {
   }
 });
 
+// ---------- Staff ----------
+const ROLE_BADGE = { admin: "badge-brand", kitchen: "badge-preparing", waiter: "badge-pending" };
+
+async function renderStaff() {
+  try {
+    const staff = await DB.listStaff();
+    qs("#staffRows").innerHTML = staff.map((p) => `<tr>
+        <td>${escapeHtml(p.full_name || "No name")}${p.you ? ` <span class="muted small">(you)</span>` : ""}</td>
+        <td><span class="badge ${ROLE_BADGE[p.role] || ""}">${escapeHtml(p.role)}</span></td>
+      </tr>`).join("") || `<tr><td colspan="2" class="empty">No staff accounts yet</td></tr>`;
+  } catch (err) {
+    qs("#staffRows").innerHTML = `<tr><td colspan="2" class="empty">${escapeHtml(err.message)}</td></tr>`;
+  }
+}
+
 requireStaff(["admin"]).then(() => {
   renderSales();
   renderMenu();
   renderTables();
+  renderStaff();
   DB.subscribe("orders", renderSales);
   DB.subscribe("menu_items", renderMenu);
   DB.subscribe("restaurant_tables", renderTables);
