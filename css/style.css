@@ -592,6 +592,19 @@ textarea { resize: vertical; min-height: 70px; }
 }
 
 /* ---------- Responsive ---------- */
+/* Kitchen display on a wall-mounted TV or large monitor */
+@media (min-width: 1400px) {
+  .kitchen-screen .container { width: calc(100% - 3rem); }
+  .kitchen-screen .board { gap: 1.5rem; }
+  .kitchen-screen .board-col h2 { font-size: 1.4rem; }
+  .kitchen-screen .ticket { padding: 1.1rem 1.2rem; }
+  .kitchen-screen .ticket strong { font-size: 1.3rem; }
+  .kitchen-screen .ticket ul { font-size: 1.15rem; }
+  .kitchen-screen .ticket .timer { font-size: 1rem; }
+  .kitchen-screen .ticket .note { font-size: 1rem; }
+  .kitchen-screen .ticket .btn { font-size: 1.05rem; padding: 0.7rem 1rem; }
+}
+
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; padding-top: 2.5rem; gap: 2rem; }
   .hero h1 { font-size: 2.2rem; }
