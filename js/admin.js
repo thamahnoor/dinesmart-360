@@ -24,8 +24,67 @@ async function renderMenu() {
       <td class="num">${money(m.price)}</td>
       <td class="num">${Number(m.prep_minutes) || 0} min</td>
       <td>${m.is_available ? `<span class="badge badge-ready">Available</span>` : `<span class="badge badge-cancelled">Sold out</span>`}</td>
-    </tr>`).join("") || `<tr><td colspan="6" class="empty">No dishes yet</td></tr>`;
+      <td class="actions"><button class="btn btn-sm" data-edit="${m.id}"><span class="icon">edit</span> Edit</button></td>
+    </tr>`).join("") || `<tr><td colspan="7" class="empty">No dishes yet</td></tr>`;
 }
+
+let editingId = null; // null = adding a new dish
+
+function openDishForm(item) {
+  editingId = item ? item.id : null;
+  qs("#dishFormTitle").textContent = item ? "Edit " + item.name : "Add dish";
+  qs("#dCategory").innerHTML = categories.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+  qs("#dName").value = item ? item.name : "";
+  qs("#dCategory").value = item ? item.category_id : categories[0] && categories[0].id;
+  qs("#dPrice").value = item ? item.price : "";
+  qs("#dPrep").value = item ? item.prep_minutes : 10;
+  qs("#dDesc").value = item ? item.description || "" : "";
+  qs("#dImage").value = item ? item.image_url || "" : "";
+  qs("#dishForm").classList.remove("hidden");
+  qs("#dishForm").scrollIntoView({ behavior: "smooth", block: "center" });
+  qs("#dName").focus();
+}
+
+function closeDishForm() {
+  editingId = null;
+  qs("#dishForm").classList.add("hidden");
+}
+
+qs("#addDish").addEventListener("click", () => openDishForm(null));
+qs("#cancelDish").addEventListener("click", closeDishForm);
+
+qs("#dishForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const dish = {
+    name: qs("#dName").value.trim(),
+    category_id: Number(qs("#dCategory").value),
+    price: Number(qs("#dPrice").value),
+    prep_minutes: Math.max(1, Math.round(Number(qs("#dPrep").value) || 10)),
+    description: qs("#dDesc").value.trim(),
+    image_url: qs("#dImage").value.trim() || null
+  };
+  if (!dish.name) return toast("Please enter the dish name", "error");
+  if (!(dish.price > 0)) return toast("Price must be more than 0", "error");
+
+  const btn = qs("#dishForm button[type=submit]");
+  btn.disabled = true;
+  try {
+    if (editingId) await DB.updateMenuItem(editingId, dish);
+    else await DB.addMenuItem(dish);
+    toast(editingId ? "Dish updated" : "Dish added");
+    closeDishForm();
+    renderMenu();
+  } catch (err) {
+    toast(err.message, "error");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+qs("#menuRows").addEventListener("click", (e) => {
+  const edit = e.target.closest("[data-edit]");
+  if (edit) openDishForm(menu.find((m) => m.id === Number(edit.dataset.edit)));
+});
 
 requireStaff(["admin"]).then(() => {
   renderMenu();

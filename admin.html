@@ -39,11 +39,30 @@
     <section class="card admin-section" id="menu">
       <div class="row between wrap">
         <h2><span class="icon">restaurant_menu</span> Menu management</h2>
-        <span class="muted small" id="menuCount"></span>
+        <div class="row">
+          <span class="muted small" id="menuCount"></span>
+          <button class="btn btn-primary btn-sm" id="addDish"><span class="icon">add</span> Add dish</button>
+        </div>
       </div>
+
+      <form id="dishForm" class="admin-form hidden" novalidate>
+        <h3 id="dishFormTitle">Add dish</h3>
+        <div class="form-grid">
+          <div class="field"><label for="dName">Name</label><input id="dName" maxlength="80" required></div>
+          <div class="field"><label for="dCategory">Category</label><select id="dCategory"></select></div>
+          <div class="field"><label for="dPrice">Price (Rs.)</label><input id="dPrice" type="number" min="1" step="1" required></div>
+          <div class="field"><label for="dPrep">Prep time (minutes)</label><input id="dPrep" type="number" min="1" step="1" value="10"></div>
+          <div class="field span-2"><label for="dDesc">Description</label><textarea id="dDesc" maxlength="200"></textarea></div>
+          <div class="field span-2"><label for="dImage">Photo path or link (optional)</label><input id="dImage" placeholder="images/menu/chicken-karahi.jpg"></div>
+        </div>
+        <div class="row" style="margin-top:1rem">
+          <button class="btn btn-primary" type="submit"><span class="icon">save</span> Save dish</button>
+          <button class="btn" type="button" id="cancelDish">Cancel</button>
+        </div>
+      </form>
       <div class="table-scroll">
         <table class="data-table">
-          <thead><tr><th></th><th>Dish</th><th>Category</th><th class="num">Price</th><th class="num">Prep</th><th>Status</th></tr></thead>
+          <thead><tr><th></th><th>Dish</th><th>Category</th><th class="num">Price</th><th class="num">Prep</th><th>Status</th><th></th></tr></thead>
           <tbody id="menuRows"></tbody>
         </table>
       </div>
