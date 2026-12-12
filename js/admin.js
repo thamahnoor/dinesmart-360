@@ -24,7 +24,11 @@ async function renderMenu() {
       <td class="num">${money(m.price)}</td>
       <td class="num">${Number(m.prep_minutes) || 0} min</td>
       <td>${m.is_available ? `<span class="badge badge-ready">Available</span>` : `<span class="badge badge-cancelled">Sold out</span>`}</td>
-      <td class="actions"><button class="btn btn-sm" data-edit="${m.id}"><span class="icon">edit</span> Edit</button></td>
+      <td class="actions">
+        <button class="btn btn-sm" data-toggle="${m.id}" title="${m.is_available ? "Mark as sold out" : "Mark as available"}">${m.is_available ? "Sold out" : "Available"}</button>
+        <button class="btn btn-sm" data-edit="${m.id}"><span class="icon">edit</span> Edit</button>
+        <button class="btn btn-sm btn-danger" data-delete="${m.id}" title="Delete dish"><span class="icon">delete</span></button>
+      </td>
     </tr>`).join("") || `<tr><td colspan="7" class="empty">No dishes yet</td></tr>`;
 }
 
@@ -81,9 +85,33 @@ qs("#dishForm").addEventListener("submit", async (e) => {
   }
 });
 
-qs("#menuRows").addEventListener("click", (e) => {
+qs("#menuRows").addEventListener("click", async (e) => {
   const edit = e.target.closest("[data-edit]");
-  if (edit) openDishForm(menu.find((m) => m.id === Number(edit.dataset.edit)));
+  if (edit) return openDishForm(menu.find((m) => m.id === Number(edit.dataset.edit)));
+
+  const toggle = e.target.closest("[data-toggle]");
+  const del = e.target.closest("[data-delete]");
+  const btn = toggle || del;
+  if (!btn) return;
+  const dish = menu.find((m) => m.id === Number(btn.dataset.toggle || btn.dataset.delete));
+  if (!dish) return;
+  if (del && !confirm(`Delete "${dish.name}" from the menu? Old orders keep their item names.`)) return;
+
+  btn.disabled = true;
+  try {
+    if (toggle) {
+      await DB.updateMenuItem(dish.id, { is_available: !dish.is_available });
+      toast(dish.is_available ? `${dish.name} is sold out` : `${dish.name} is available again`);
+    } else {
+      await DB.deleteMenuItem(dish.id);
+      if (editingId === dish.id) closeDishForm();
+      toast("Dish deleted");
+    }
+    renderMenu();
+  } catch (err) {
+    toast(err.message, "error");
+    btn.disabled = false;
+  }
 });
 
 requireStaff(["admin"]).then(() => {
