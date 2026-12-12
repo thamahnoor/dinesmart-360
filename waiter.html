@@ -23,12 +23,14 @@
   </header>
 
   <!--
-    STARTER PAGE - owner: Hala Zainab
-    Working basics: lists table calls and ready orders, and lets the waiter clear them.
-    TODO (Hala):
-      - filter by section / assigned tables
+    Waiter dashboard: table calls, orders ready to serve and bill requests,
+    live, with a sound for new calls and a filter by table.
   -->
   <main class="container">
+    <div class="row wrap toolbar">
+      <label for="tableFilter" style="margin:0"><span class="icon">filter_list</span> Show</label>
+      <select id="tableFilter" style="width:auto"><option value="">All tables</option></select>
+    </div>
     <div class="board">
       <section class="board-col"><h2>Table calls <span class="badge badge-pending" id="countCalls">0</span></h2><div id="calls"></div></section>
       <section class="board-col"><h2>Ready to serve <span class="badge badge-ready" id="countReady">0</span></h2><div id="ready"></div></section>
@@ -49,9 +51,11 @@
     const empty = `<p class="muted small center" style="margin-top:2rem">All clear</p>`;
 
     async function render() {
-      const [calls, ready, bills] = await Promise.all([DB.listWaiterRequests(), DB.listOrders(["ready"]), DB.listBills()]);
-      if (lastCalls !== null && calls.length > lastCalls) sound.play();
-      lastCalls = calls.length;
+      const all = await Promise.all([DB.listWaiterRequests(), DB.listOrders(["ready"]), DB.listBills()]);
+      const table = Number(qs("#tableFilter").value);
+      const [calls, ready, bills] = all.map((list) => table ? list.filter((x) => x.table_no === table) : list);
+      if (lastCalls !== null && all[0].length > lastCalls) sound.play();
+      lastCalls = all[0].length;
       qs("#countCalls").textContent = calls.length;
       qs("#countReady").textContent = ready.length;
       qs("#calls").innerHTML = calls.map((c) => `<div class="ticket">
@@ -81,7 +85,11 @@
       if (p) { p.disabled = true; await DB.markBillPaid(Number(p.dataset.paid)); toast("Bill marked as paid"); render(); }
     });
 
-    requireStaff(["waiter", "admin"]).then(() => {
+    requireStaff(["waiter", "admin"]).then(async () => {
+      const tables = await DB.getTables();
+      qs("#tableFilter").innerHTML += tables.slice().sort((a, b) => a.table_no - b.table_no)
+        .map((t) => `<option value="${t.table_no}">Table ${t.table_no}</option>`).join("");
+      qs("#tableFilter").addEventListener("change", render);
       render();
       DB.subscribe("orders", render);
       DB.subscribe("waiter_requests", render);
