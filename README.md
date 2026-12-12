@@ -50,22 +50,19 @@ and everyone can watch the food go from the kitchen to the table.
     <td align="center" width="50%">
       <h3>Mahnoor Fatima</h3>
       <code>01-172262-016</code>
-      <p>🛒 Customer side</p>
-      <sub>Digital menu · QR ordering · Shopping cart · Order tracking · Split bill · Smart extras</sub>
+      <p>🛒 Customer side · 👩‍🍳 Staff side</p>
+      <sub>Digital menu · QR ordering · Shopping cart · Order tracking · Split bill · Smart extras · Kitchen display · Waiter dashboard · Admin dashboard · Menu management · Sales reports</sub>
     </td>
     <td align="center" width="50%">
       <h3>Hala Zainab</h3>
       <code>01-172262-011</code>
-      <p>👩‍🍳 Staff side</p>
-      <sub>Kitchen display · Waiter dashboard · Admin dashboard · Menu management · Sales reports</sub>
+      <p>Team member</p>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center"><sub>🤝 Together: database, authentication, testing, documentation and deployment</sub></td>
   </tr>
 </table>
-
-Hala's step-by-step guide is in [docs/PARTNER_GUIDE.md](docs/PARTNER_GUIDE.md).
 
 ---
 
@@ -120,9 +117,12 @@ Hala's step-by-step guide is in [docs/PARTNER_GUIDE.md](docs/PARTNER_GUIDE.md).
 | | Feature | Status |
 |:-:|---|:-:|
 | 🔐 | **Staff login** with roles: kitchen, waiter, admin | ✅ |
-| 🍳 | **Kitchen display**: new, preparing and ready columns | 🟡 starter |
-| 🧑‍🍳 | **Waiter dashboard**: table calls and ready-to-serve orders | 🟡 starter |
-| 📊 | **Admin dashboard**: menu, tables, staff, daily sales chart | ⬜ to do |
+| 🍳 | **Kitchen display**: new, preparing and ready columns, sound alert for new orders, late-order timer (red after 20 min), cancel order, large-screen layout | ✅ |
+| 🧑‍🍳 | **Waiter dashboard**: table calls, ready-to-serve orders and bill requests (mark as paid), sound alert, filter by table | ✅ |
+| 🍽️ | **Menu management**: add, edit and delete dishes, mark sold out (the customer menu updates live) | ✅ |
+| 📊 | **Daily sales report**: revenue, orders and average order, revenue-per-hour chart (Chart.js), top 5 dishes, any day | ✅ |
+| 🪑 | **Tables and staff**: add or remove tables (QR codes update by themselves), staff list with roles | ✅ |
+| ⭐ | **Customer feedback**: average rating, rating breakdown and latest comments | ✅ |
 
 ---
 
@@ -160,9 +160,9 @@ sequenceDiagram
 | `bill.html` | customer | ✅ | Mahnoor |
 | `qr.html` | admin | ✅ | Mahnoor |
 | `login.html` | staff | ✅ | shared |
-| `kitchen.html` | kitchen | 🟡 | Hala |
-| `waiter.html` | waiter | 🟡 | Hala |
-| `admin.html` | admin | ⬜ | Hala |
+| `kitchen.html` | kitchen | ✅ | Mahnoor |
+| `waiter.html` | waiter | ✅ | Mahnoor |
+| `admin.html` | admin | ✅ | Mahnoor |
 
 ---
 
@@ -277,9 +277,9 @@ dinesmart-360/
 ├── bill.html             bill + split bill + digital receipt
 ├── qr.html               printable table QR codes
 ├── login.html            staff login
-├── kitchen.html          kitchen display        (Hala)
-├── waiter.html           waiter dashboard       (Hala)
-├── admin.html            admin dashboard        (Hala)
+├── kitchen.html          kitchen display
+├── waiter.html           waiter dashboard
+├── admin.html            admin dashboard
 ├── css/
 │   └── style.css         white theme for every page
 ├── js/
@@ -295,7 +295,8 @@ dinesmart-360/
 │   ├── track.js          tracking + ratings page logic
 │   ├── bill.js           bill + split logic
 │   ├── qr.js             QR code generation
-│   └── staff.js          staff login guard
+│   ├── admin.js          admin dashboard logic
+│   └── staff.js          staff login guard + alert sound
 ├── images/
 │   ├── menu/             dish photos (openly licensed)
 │   └── CREDITS.md        photo authors and licences
@@ -303,7 +304,6 @@ dinesmart-360/
 │   └── schema.sql        tables, security rules, place_order(), seed data
 └── docs/
     ├── DineSmart360_Guide.pdf
-    ├── PARTNER_GUIDE.md
     └── screenshots/
 ```
 
@@ -323,7 +323,7 @@ git push
 
 - Each member commits **their own** work from **their own** GitHub account.
 - Small commits with clear messages, e.g. `Add sales chart to admin dashboard`.
-- Mahnoor works in the customer files and Hala works in the kitchen, waiter and admin files. Talk first before editing `js/db.js` or `css/style.css` at the same time.
+- Talk first before editing `js/db.js` or `css/style.css` at the same time.
 
 ---
 
