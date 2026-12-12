@@ -28,6 +28,11 @@
       getMenu: () => run(sb.from("menu_items").select("*").order("id")),
       getTables: () => run(sb.from("restaurant_tables").select("*").order("table_no")),
 
+      // ----- admin: menu management (RLS: admins only) -----
+      addMenuItem: (item) => run(sb.from("menu_items").insert(item)),
+      updateMenuItem: (id, changes) => run(sb.from("menu_items").update(changes).eq("id", id)),
+      deleteMenuItem: (id) => run(sb.from("menu_items").delete().eq("id", id)),
+
       // Prices and total are calculated inside the database (place_order
       // function) so a customer cannot change the price from the browser.
       placeOrder: (tableNo, items, note) =>
@@ -142,6 +147,29 @@
       getCategories: async () => load().categories.slice().sort((a, b) => a.sort - b.sort),
       getMenu: async () => load().menu_items,
       getTables: async () => load().restaurant_tables,
+
+      // ----- admin: menu management -----
+      // seed rows already use ids 1-19, so new ids continue after the highest one
+      async addMenuItem(item) {
+        const db = load();
+        const id = Math.max(0, ...db.menu_items.map((m) => m.id)) + 1;
+        db.menu_items.push({ id, is_available: true, ...item });
+        save(db, "menu_items");
+      },
+
+      async updateMenuItem(id, changes) {
+        const db = load();
+        const m = db.menu_items.find((x) => x.id === id);
+        if (!m) throw new Error("Dish not found");
+        Object.assign(m, changes);
+        save(db, "menu_items");
+      },
+
+      async deleteMenuItem(id) {
+        const db = load();
+        db.menu_items = db.menu_items.filter((x) => x.id !== id);
+        save(db, "menu_items");
+      },
 
       async placeOrder(tableNo, items, note) {
         const db = load();
