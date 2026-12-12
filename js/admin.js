@@ -130,6 +130,21 @@ async function renderSales() {
   qs("#statOrders").textContent = orders.length;
   qs("#statAverage").textContent = orders.length ? money(revenue / orders.length) : money(0);
   drawHourChart(orders);
+  renderTopDishes(orders);
+}
+
+function renderTopDishes(orders) {
+  const totals = {};
+  orders.forEach((o) => o.order_items.forEach((i) => {
+    const t = totals[i.name] || (totals[i.name] = { name: i.name, qty: 0, revenue: 0 });
+    t.qty += i.qty;
+    t.revenue += i.qty * Number(i.price);
+  }));
+  const top = Object.values(totals).sort((a, b) => b.qty - a.qty || b.revenue - a.revenue).slice(0, 5);
+  qs("#topDishes").innerHTML = top.map((t) => `<li>
+      <span class="name">${escapeHtml(t.name)}</span>
+      <span class="muted small">${t.qty} sold · ${money(t.revenue)}</span>
+    </li>`).join("") || `<li class="empty">No orders on this day</li>`;
 }
 
 // Bar chart of revenue per hour. Opening hours are shown as 10:00-23:00,

@@ -597,9 +597,16 @@ textarea { resize: vertical; min-height: 70px; }
 .stat { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.9rem 1rem; }
 .stat strong { display: block; font-size: 1.6rem; font-weight: 500; color: var(--primary-dark); margin-top: 0.2rem; }
 
-.sales-detail { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.25rem; }
+.sales-detail { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-top: 1.25rem; }
 .sales-detail h3 { color: var(--accent); font-size: 0.95rem; }
 .chart-box { position: relative; height: 280px; }
+.top-list { list-style: none; counter-reset: top; padding: 0; margin: 0; }
+.top-list li { counter-increment: top; display: grid; grid-template-columns: 1.8rem 1fr; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+.top-list li::before { content: counter(top); grid-row: span 2; font-family: var(--mono); color: var(--primary); font-weight: 500; }
+.top-list li.empty { display: block; counter-increment: none; border: 0; }
+.top-list li.empty::before { content: none; }
+.top-list .name { font-weight: 500; }
+@media (max-width: 900px) { .sales-detail { grid-template-columns: 1fr; } }
 
 .todo-box {
   border: 1px dashed var(--border-strong);
