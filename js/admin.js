@@ -211,20 +211,19 @@ async function renderTables() {
       <td class="num">${t.seats}</td>
       <td class="actions"><button class="btn btn-sm btn-danger" data-del-table="${t.id}" title="Delete table"><span class="icon">delete</span></button></td>
     </tr>`).join("") || `<tr><td colspan="3" class="empty">No tables yet</td></tr>`;
-  const next = Math.max(0, ...tables.map((t) => t.table_no)) + 1;
-  qs("#tNo").placeholder = String(next);
+  // suggest the next free table number
+  qs("#tNo").value = Math.max(0, ...tables.map((t) => t.table_no)) + 1;
 }
 
 qs("#tableForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const tableNo = Number(qs("#tNo").value || qs("#tNo").placeholder);
+  const tableNo = Number(qs("#tNo").value);
   const seats = Number(qs("#tSeats").value);
   if (!Number.isInteger(tableNo) || tableNo < 1) return toast("Enter a valid table number", "error");
   if (!Number.isInteger(seats) || seats < 1) return toast("Seats must be at least 1", "error");
   try {
     await DB.addTable(tableNo, seats);
     toast(`Table ${tableNo} added`);
-    qs("#tNo").value = "";
     renderTables();
   } catch (err) {
     toast(err.message, "error");
