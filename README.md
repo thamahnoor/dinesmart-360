@@ -257,13 +257,13 @@ Then open **<http://localhost:5500>**.
 
 ## 🔑 Demo accounts
 
-_Filled in after the Supabase staff users are created._
+Live site: **https://dinesmart-360.vercel.app**. Sign in at [login.html](https://dinesmart-360.vercel.app/login.html).
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | | |
-| Kitchen | | |
-| Waiter | | |
+| Admin | `admin@dinesmart360.test` | `Admin@360` |
+| Kitchen | `kitchen@dinesmart360.test` | `Kitchen@360` |
+| Waiter | `waiter@dinesmart360.test` | `Waiter@360` |
 
 ---
 
