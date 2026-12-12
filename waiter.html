@@ -15,6 +15,7 @@
     <div class="container">
       <a href="index.html" class="brand"><span class="brand-mark">DS</span> Waiter <span class="light">Dashboard</span></a>
       <nav class="nav">
+        <button class="btn btn-sm" id="soundBtn"></button>
         <span class="muted small" id="staffName"></span>
         <button class="btn btn-sm" id="signOut">Sign out</button>
       </nav>
@@ -25,7 +26,6 @@
     STARTER PAGE - owner: Hala Zainab
     Working basics: lists table calls and ready orders, and lets the waiter clear them.
     TODO (Hala):
-      - notification sound for new calls
       - filter by section / assigned tables
       - mark bill as paid (bills table)
   -->
@@ -43,10 +43,15 @@
   <script src="js/utils.js"></script>
   <script src="js/staff.js"></script>
   <script>
+    const sound = createAlertSound(qs("#soundBtn"));
+    let lastCalls = null; // number of open table calls at the last refresh
+
     const empty = `<p class="muted small center" style="margin-top:2rem">All clear</p>`;
 
     async function render() {
       const [calls, ready] = await Promise.all([DB.listWaiterRequests(), DB.listOrders(["ready"])]);
+      if (lastCalls !== null && calls.length > lastCalls) sound.play();
+      lastCalls = calls.length;
       qs("#countCalls").textContent = calls.length;
       qs("#countReady").textContent = ready.length;
       qs("#calls").innerHTML = calls.map((c) => `<div class="ticket">
