@@ -593,6 +593,10 @@ textarea { resize: vertical; min-height: 70px; }
 .form-grid .span-2 { grid-column: span 2; }
 @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } .form-grid .span-2 { grid-column: auto; } }
 
+.stats { margin-top: 1rem; gap: 1rem; }
+.stat { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.9rem 1rem; }
+.stat strong { display: block; font-size: 1.6rem; font-weight: 500; color: var(--primary-dark); margin-top: 0.2rem; }
+
 .todo-box {
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);

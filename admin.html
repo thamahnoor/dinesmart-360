@@ -33,8 +33,24 @@
     <p class="muted">Manage the restaurant and see how today is going.</p>
 
     <nav class="admin-nav no-print">
+      <a href="#sales"><span class="icon">monitoring</span> Sales</a>
       <a href="#menu"><span class="icon">restaurant_menu</span> Menu</a>
     </nav>
+
+    <section class="card admin-section" id="sales">
+      <div class="row between wrap">
+        <h2><span class="icon">monitoring</span> Daily sales report</h2>
+        <div class="row">
+          <label for="salesDate" style="margin:0">Day</label>
+          <input type="date" id="salesDate" style="width:auto">
+        </div>
+      </div>
+      <div class="grid grid-3 stats">
+        <div class="stat"><span class="muted small">Revenue (before tax)</span><strong id="statRevenue">-</strong></div>
+        <div class="stat"><span class="muted small">Orders</span><strong id="statOrders">-</strong></div>
+        <div class="stat"><span class="muted small">Average order</span><strong id="statAverage">-</strong></div>
+      </div>
+    </section>
 
     <section class="card admin-section" id="menu">
       <div class="row between wrap">
@@ -69,10 +85,6 @@
     </section>
 
     <div class="grid grid-2" style="margin-top:1.25rem">
-      <div class="todo-box">
-        <h3><span class="icon">monitoring</span> Daily sales report</h3>
-        <p class="small">Today's revenue, number of orders and best sellers, with a Chart.js graph.</p>
-      </div>
       <div class="todo-box">
         <h3><span class="icon">table_restaurant</span> Tables</h3>
         <p class="small">Add or remove tables and seat counts (QR codes update automatically).</p>

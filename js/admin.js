@@ -114,7 +114,29 @@ qs("#menuRows").addEventListener("click", async (e) => {
   }
 });
 
+// ---------- Daily sales report ----------
+// value for <input type="date"> in local time, e.g. "2026-12-12"
+const dateValue = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+async function renderSales() {
+  const day = qs("#salesDate").value || dateValue(new Date());
+  const [y, m, d] = day.split("-").map(Number);
+  const from = new Date(y, m - 1, d);
+  const to = new Date(y, m - 1, d + 1);
+  const orders = await DB.ordersBetween(from.toISOString(), to.toISOString());
+
+  const revenue = orders.reduce((sum, o) => sum + Number(o.total), 0);
+  qs("#statRevenue").textContent = money(revenue);
+  qs("#statOrders").textContent = orders.length;
+  qs("#statAverage").textContent = orders.length ? money(revenue / orders.length) : money(0);
+}
+
+qs("#salesDate").value = dateValue(new Date());
+qs("#salesDate").addEventListener("change", renderSales);
+
 requireStaff(["admin"]).then(() => {
+  renderSales();
   renderMenu();
+  DB.subscribe("orders", renderSales);
   DB.subscribe("menu_items", renderMenu);
 });
